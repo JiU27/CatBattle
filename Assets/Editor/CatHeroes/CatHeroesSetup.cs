@@ -142,8 +142,7 @@ namespace CatHeroes.Editor
         {
             GenerateDefaultData();
             CreateFonts();
-            BuildMainMenu();
-            BuildBattle();
+            Phase2SceneBuilder.Rebuild();
             EditorBuildSettings.scenes = new[]
             {
                 new EditorBuildSettingsScene("Assets/Scenes/MainMenu.unity", true),
@@ -371,9 +370,9 @@ namespace CatHeroes.Editor
             hud.DragLayer = drag;
 
             hud.EnergyText = CreateTmp(safe, "EnergyText", "3 / 3", Bold(), 28, new Vector2(-820, -430), new Vector2(140, 40));
-            hud.PileText = CreateTmp(safe, "PileText", "抽牌 8", Medium(), 20, new Vector2(-620, -470), new Vector2(360, 32));
+            hud.DrawText = CreateTmp(safe, "DrawText", "抽牌 8", Medium(), 20, new Vector2(-620, -470), new Vector2(360, 32));
             hud.ComboText = CreateTmp(safe, "ComboText", "连击 0 / 3", Medium(), 20, new Vector2(420, -470), new Vector2(280, 32));
-            hud.PreviewText = CreateTmp(safe, "PreviewText", "", Medium(), 22, new Vector2(0, 80), new Vector2(500, 40));
+            hud.HintText = CreateTmp(safe, "HintText", "", Medium(), 22, new Vector2(0, 80), new Vector2(500, 40));
 
             var end = CreateButton(safe, "EndTurn", "结束回合", new Vector2(760, -430));
             hud.EndTurnButton = end;

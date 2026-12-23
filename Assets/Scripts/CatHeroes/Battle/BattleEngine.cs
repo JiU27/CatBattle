@@ -99,6 +99,28 @@ namespace CatHeroes
             Energy = energy;
         }
 
+        public void DebugReplaceHand(params string[] ids)
+        {
+            Hand.Clear();
+            if (ids == null) return;
+            foreach (var id in ids)
+            {
+                for (int i = 0; i < Rules.Cards.Length; i++)
+                {
+                    if (Rules.Cards[i].Id != id) continue;
+                    Hand.Add(new HandCard { CardIndex = i, DrawnTurn = Turn });
+                    break;
+                }
+            }
+        }
+
+        public void DebugKill(int hero)
+        {
+            if (hero < 0 || hero > 2) return;
+            HeroHp[hero] = 0;
+            HeroShield[hero] = 0;
+        }
+
         public event Action Changed;
 
         public void Start(BattleRuleset rules, int? seed = null)

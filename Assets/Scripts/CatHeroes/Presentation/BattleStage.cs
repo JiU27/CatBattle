@@ -56,6 +56,8 @@ namespace CatHeroes
                 Boss.sprite = _hurt;
             else if (intent.Action == BossActionKind.Charge && _charge != null)
                 Boss.sprite = _charge;
+            else if (intent.Action == BossActionKind.Heavy && _heavy != null)
+                Boss.sprite = _idle;
             else
                 ShowIdle();
         }

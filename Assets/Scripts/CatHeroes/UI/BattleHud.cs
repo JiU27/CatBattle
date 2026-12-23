@@ -14,18 +14,22 @@ namespace CatHeroes
         public TMP_FontAsset BoldFont;
         public RectTransform HandRoot;
         public RectTransform DragLayer;
-        public Image DragArrow;
         public TextMeshProUGUI TurnText;
         public TextMeshProUGUI BossName;
         public TextMeshProUGUI BossHpText;
         public Image BossHpFill;
+        public RectTransform BossHpFillRect;
         public TextMeshProUGUI IntentText;
+        public Image IntentIcon;
         public TextMeshProUGUI EnergyText;
-        public TextMeshProUGUI PileText;
+        public TextMeshProUGUI DrawText;
+        public TextMeshProUGUI DiscardText;
+        public TextMeshProUGUI HandCountText;
         public TextMeshProUGUI ComboText;
         public TextMeshProUGUI LogText;
-        public TextMeshProUGUI PreviewText;
+        public TextMeshProUGUI HintText;
         public GameObject LogPanel;
+        public GameObject SettingsPanel;
         public GameObject ResultPanel;
         public TextMeshProUGUI ResultText;
         public Button EndTurnButton;
@@ -34,10 +38,17 @@ namespace CatHeroes
         public HeroHudSlot[] Heroes;
         public Sprite CardFrame;
         public Sprite PanelSprite;
+        public CardTooltip Tooltip;
+        public AimCurve Aim;
+        public UiModalStack Modals;
+        public Image BossTargetLine;
 
         readonly List<CardView> _cards = new List<CardView>();
-        CardView _drag;
+        CardView _hover;
+        CardView _aimCard;
         int _pendingHand = -1;
+        bool _dragging;
+        Vector2 _pressScreen;
 
         void Start()
         {
@@ -45,6 +56,8 @@ namespace CatHeroes
                 Session = FindFirstObjectByType<BattleSession>();
             if (Config == null)
                 Config = GameSession.Config;
+            if (Modals == null)
+                Modals = FindFirstObjectByType<UiModalStack>();
             if (Session != null)
             {
                 Session.StateChanged += Refresh;
@@ -56,12 +69,25 @@ namespace CatHeroes
             if (SpeedButton != null)
                 SpeedButton.onClick.AddListener(ToggleSpeed);
             BindNamedButton("LogButton", ToggleLog);
+            BindNamedButton("LogClose", CloseLog);
+            BindNamedButton("SettingsButton", ToggleSettings);
+            BindNamedButton("SettingsClose", CloseSettings);
             BindNamedButton("Restart", Restart);
             BindNamedButton("Menu", BackToMenu);
-            if (LogPanel != null)
-                LogPanel.SetActive(false);
+            if (LogPanel != null) LogPanel.SetActive(false);
+            if (SettingsPanel != null) SettingsPanel.SetActive(false);
             EnsureHeroSlots();
+            ClearHints();
             Refresh();
+        }
+
+        void OnDestroy()
+        {
+            if (Session != null)
+                Session.StateChanged -= Refresh;
+            ClearHints();
+            if (Modals != null)
+                Modals.CloseAll();
         }
 
         void EnsureHeroSlots()
@@ -72,34 +98,59 @@ namespace CatHeroes
                 for (int i = 0; i < Heroes.Length; i++)
                     if (Heroes[i] == null) missing = true;
             }
-            if (!missing)
-                return;
+            if (!missing) return;
             var found = FindObjectsByType<HeroHudSlot>(FindObjectsSortMode.None);
             System.Array.Sort(found, (a, b) => string.CompareOrdinal(a.gameObject.name, b.gameObject.name));
             Heroes = found;
         }
 
-        void OnDestroy()
-        {
-            if (Session != null)
-                Session.StateChanged -= Refresh;
-        }
-
         public void ToggleLog()
         {
-            if (LogPanel != null)
-                LogPanel.SetActive(!LogPanel.activeSelf);
+            if (LogPanel == null) return;
+            if (LogPanel.activeSelf) CloseLog();
+            else OpenModal(LogPanel);
+        }
+
+        public void CloseLog()
+        {
+            CloseModal(LogPanel);
+        }
+
+        public void ToggleSettings()
+        {
+            if (SettingsPanel == null) return;
+            if (SettingsPanel.activeSelf) CloseSettings();
+            else OpenModal(SettingsPanel);
+        }
+
+        public void CloseSettings()
+        {
+            CloseModal(SettingsPanel);
+        }
+
+        void OpenModal(GameObject panel)
+        {
+            ClearHints();
+            if (Modals != null) Modals.Open(panel);
+            else if (panel != null) panel.SetActive(true);
+        }
+
+        void CloseModal(GameObject panel)
+        {
+            if (Modals != null) Modals.Close(panel);
+            else if (panel != null) panel.SetActive(false);
         }
 
         public void Restart()
         {
+            ClearHints();
             Session.Restart();
-            if (ResultPanel != null)
-                ResultPanel.SetActive(false);
+            CloseModal(ResultPanel);
         }
 
         public void BackToMenu()
         {
+            ClearHints();
             Session.BackToMenu();
         }
 
@@ -112,25 +163,42 @@ namespace CatHeroes
 
         public void Refresh()
         {
-            if (Session == null || Session.Engine == null)
+            if (Session == null || Session.Engine == null || Session.Engine.Rules == null)
                 return;
             var e = Session.Engine;
             if (TurnText != null) TurnText.text = "回合 " + e.Turn + " / " + e.Rules.MaxTurns;
-            if (BossName != null) BossName.text = e.Rules.Boss.DisplayName + " · 风";
-            if (BossHpText != null) BossHpText.text = e.BossHp + " / " + e.Rules.Boss.MaxHp + (e.BossShield > 0 ? "  盾" + e.BossShield : "") + (e.BossBurn > 0 ? "  燃" + e.BossBurn : "");
-            if (BossHpFill != null) BossHpFill.fillAmount = e.Rules.Boss.MaxHp <= 0 ? 0 : (float)e.BossHp / e.Rules.Boss.MaxHp;
+            if (BossName != null) BossName.text = e.Rules.Boss.DisplayName;
+            if (BossHpText != null) BossHpText.text = e.BossHp + " / " + e.Rules.Boss.MaxHp;
+            float bossRatio = e.Rules.Boss.MaxHp <= 0 ? 0 : (float)e.BossHp / e.Rules.Boss.MaxHp;
+            if (BossHpFill != null)
+            {
+                BossHpFill.type = Image.Type.Filled;
+                BossHpFill.fillMethod = Image.FillMethod.Horizontal;
+                BossHpFill.fillAmount = bossRatio;
+            }
+            if (BossHpFillRect != null)
+            {
+                BossHpFillRect.anchorMin = Vector2.zero;
+                BossHpFillRect.anchorMax = new Vector2(bossRatio, 1f);
+                BossHpFillRect.offsetMin = Vector2.zero;
+                BossHpFillRect.offsetMax = Vector2.zero;
+            }
             var intent = e.CurrentIntent();
             if (IntentText != null)
             {
-                string target = intent.Target >= 0 ? e.Rules.Heroes[intent.Target].DisplayName : "无";
-                IntentText.text = intent.Label + (intent.Action == BossActionKind.Charge ? "" : " → " + target) + "\n" + intent.NextHint;
+                string target = intent.Target >= 0 ? e.Rules.Heroes[intent.Target].DisplayName : "";
+                IntentText.text = intent.Action == BossActionKind.Charge
+                    ? "蓄力  下一步重击"
+                    : intent.Label + (string.IsNullOrEmpty(target) ? "" : " → " + target);
             }
             if (EnergyText != null) EnergyText.text = e.Energy + " / " + e.Rules.EnergyPerTurn;
-            if (PileText != null) PileText.text = "抽牌 " + e.Deck.Count + "    弃牌 " + e.Discard.Count + "    手牌 " + e.Hand.Count;
+            if (DrawText != null) DrawText.text = "抽牌 " + e.Deck.Count;
+            if (DiscardText != null) DiscardText.text = "弃牌 " + e.Discard.Count;
+            if (HandCountText != null) HandCountText.text = "手牌 " + e.Hand.Count;
             if (ComboText != null)
             {
                 int n = e.AttacksQueuedOrResolved;
-                ComboText.text = n >= 2 ? "连击 " + n + "  下一张攻击 +5" : "连击 " + n + " / 3";
+                ComboText.text = n >= 2 ? "连击 " + n + "  下一张 +5" : "连击 " + n + " / 3";
             }
             if (LogText != null)
             {
@@ -139,6 +207,8 @@ namespace CatHeroes
             }
             if (SpeedLabel != null) SpeedLabel.text = Session.Speed > 1.5f ? "2×" : "1×";
             if (EndTurnButton != null) EndTurnButton.interactable = e.Outcome == BattleOutcome.None && e.Phase != BattlePhase.Ended;
+            if (BossTargetLine != null)
+                BossTargetLine.enabled = intent.Action != BossActionKind.Charge && intent.Target >= 0;
 
             for (int i = 0; i < 3; i++)
             {
@@ -150,7 +220,8 @@ namespace CatHeroes
             if (ResultPanel != null)
             {
                 bool ended = e.Outcome != BattleOutcome.None;
-                ResultPanel.SetActive(ended);
+                if (ended) OpenModal(ResultPanel);
+                else if (ResultPanel.activeSelf) CloseModal(ResultPanel);
                 if (ended && ResultText != null)
                 {
                     ResultText.text = (e.Outcome == BattleOutcome.Victory ? "胜利" : "失败") + " · " + e.OutcomeReason +
@@ -165,7 +236,7 @@ namespace CatHeroes
         void RebuildHand()
         {
             var e = Session.Engine;
-            while (_cards.Count < e.Hand.Count)
+            while (_cards.Count < Mathf.Max(8, e.Hand.Count))
                 _cards.Add(CreateCard());
             for (int i = 0; i < _cards.Count; i++)
             {
@@ -173,7 +244,8 @@ namespace CatHeroes
                 _cards[i].gameObject.SetActive(on);
                 if (!on) continue;
                 int cardIndex = e.Hand[i].CardIndex;
-                _cards[i].Bind(this, i, e.Rules.Cards[cardIndex], FindCardAsset(e.Rules.Cards[cardIndex].Id), MediumFont, BoldFont, CardFrame);
+                var def = e.Rules.Cards[cardIndex];
+                _cards[i].Bind(this, i, def, FindCardAsset(def.Id), MediumFont, BoldFont, CardFrame, UiWhite.Sprite, def.Cost <= e.Energy);
             }
             LayoutHand();
         }
@@ -193,76 +265,166 @@ namespace CatHeroes
             var go = new GameObject("Card", typeof(RectTransform), typeof(CanvasRenderer), typeof(Image), typeof(CardView));
             go.transform.SetParent(HandRoot, false);
             var view = go.GetComponent<CardView>();
-            view.Build(MediumFont, BoldFont, CardFrame);
+            view.Build(MediumFont, BoldFont, CardFrame, UiWhite.Sprite);
             return view;
         }
 
         void LayoutHand()
         {
             int n = Session.Engine.Hand.Count;
+            float cardW = n >= 8 ? 128f : 150f;
+            float cardH = n >= 8 ? 176f : 198f;
             float width = HandRoot.rect.width;
-            float cardW = 150f;
-            float span = Mathf.Min(width - 20f, n * 118f);
+            float span = Mathf.Min(width - 8f, n * (cardW - 18f) + 18f);
             float start = -span * 0.5f + cardW * 0.5f;
             float step = n <= 1 ? 0 : (span - cardW) / (n - 1);
             for (int i = 0; i < n; i++)
             {
                 var rt = _cards[i].transform as RectTransform;
-                rt.sizeDelta = new Vector2(168f, 230f);
-                rt.anchoredPosition = new Vector2(start + step * i, 8f + Mathf.Abs(i - (n - 1) * 0.5f) * -4f);
+                rt.sizeDelta = new Vector2(cardW, cardH);
+                float arc = Mathf.Abs(i - (n - 1) * 0.5f) * -3f;
+                _cards[i].SetHome(new Vector2(start + step * i, 10f + arc));
             }
+        }
+
+        public void HoverCard(CardView card, bool enter)
+        {
+            if (_dragging) return;
+            if (enter)
+            {
+                _hover = card;
+                card.SetSelected(true);
+                ShowTooltip(card);
+                HighlightCaster(card);
+            }
+            else if (_hover == card)
+            {
+                card.ReturnHome();
+                _hover = null;
+                ClearHints();
+            }
+        }
+
+        public void TapCard(CardView card)
+        {
+            if (_dragging) return;
+            _hover = card;
+            card.SetSelected(true);
+            ShowTooltip(card);
+            HighlightCaster(card);
         }
 
         public void BeginDrag(CardView card, PointerEventData ev)
         {
-            _drag = card;
+            _dragging = true;
+            _aimCard = card;
             _pendingHand = card.HandIndex;
-            card.transform.SetParent(DragLayer, true);
+            _pressScreen = ev.position;
+            if (Tooltip != null) Tooltip.Hide();
+            card.SetSelected(true);
             UpdateDrag(ev);
         }
 
         public void UpdateDrag(PointerEventData ev)
         {
-            if (_drag == null) return;
-            RectTransformUtility.ScreenPointToLocalPointInRectangle(DragLayer, ev.position, ev.pressEventCamera, out var local);
-            (_drag.transform as RectTransform).anchoredPosition = local + new Vector2(0, 80);
-            if (PreviewText != null)
+            if (_aimCard == null || Session == null || Session.Engine == null) return;
+            var def = Session.Engine.Rules.Cards[Session.Engine.Hand[_pendingHand].CardIndex];
+            bool affordable = def.Cost <= Session.Engine.Energy;
+            int target = ResolveTarget(def, ev);
+            bool legal = affordable && Session.Engine.ValidatePlay(_pendingHand, target) == null;
+            Vector2 from = CardTop(_aimCard);
+            Vector2 to;
+            RectTransformUtility.ScreenPointToLocalPointInRectangle(DragLayer, ev.position, ev.pressEventCamera, out to);
+            if (Aim != null)
+                Aim.Show(from, to, legal);
+            if (!affordable)
+                ShowHint("能量不足\n需要 " + def.Cost + " · 当前 " + Session.Engine.Energy);
+            else if (legal && def.CountsAsAttack)
             {
-                var def = Session.Engine.Rules.Cards[Session.Engine.Hand[_pendingHand].CardIndex];
-                if (def.CountsAsAttack)
-                {
-                    var p = Session.Engine.PreviewAttack(Session.Engine.Hand[_pendingHand].CardIndex, true);
-                    PreviewText.text = def.DisplayName + "  " + p.Min + "–" + p.Max;
-                }
-                else PreviewText.text = def.Description;
+                var p = Session.Engine.PreviewAttack(Session.Engine.Hand[_pendingHand].CardIndex, true);
+                ShowHint(def.DisplayName + "  " + p.Min + "–" + p.Max);
             }
+            else if (legal && def.Effect == CardEffectKind.Shield)
+                ShowHint("护盾 +" + def.Value);
+            else
+                ShowHint(legal ? def.DisplayName : "无效目标");
         }
 
         public void EndDrag(PointerEventData ev)
         {
-            if (_drag == null) return;
-            int target = HitTarget(ev);
+            if (_aimCard == null) return;
             var def = Session.Engine.Rules.Cards[Session.Engine.Hand[_pendingHand].CardIndex];
+            int target = ResolveTarget(def, ev);
+            string error;
+            bool played = Session.TryPlay(_pendingHand, target, out error);
+            _aimCard.ReturnHome();
+            _aimCard = null;
+            _pendingHand = -1;
+            _dragging = false;
+            ClearHints();
+            if (!played && HintText != null && !string.IsNullOrEmpty(error) && error != "目标不合法")
+            {
+                // Keep no sticky center hint after release.
+            }
+            Refresh();
+        }
+
+        int ResolveTarget(CardDef def, PointerEventData ev)
+        {
+            int target = HitTarget(ev);
             if (def.Target == CardTargetKind.LowestAlly)
             {
                 var lows = Session.Engine.LegalTargets(def);
-                if (lows.Count == 1) target = lows[0];
+                if (lows.Count == 1) return lows[0];
+                return lows.Contains(target) ? target : 99;
             }
             if (def.Target == CardTargetKind.Enemy)
-                target = HitBoss(ev) ? -1 : 99;
+                return HitBoss(ev) ? -1 : 99;
+            return target;
+        }
 
-            string error;
-            if (target != 99 && Session.TryPlay(_pendingHand, target, out error))
+        void ShowTooltip(CardView card)
+        {
+            if (Tooltip == null || Session == null || Session.Engine == null) return;
+            var def = Session.Engine.Rules.Cards[Session.Engine.Hand[card.HandIndex].CardIndex];
+            Tooltip.Show(def, card.transform as RectTransform, Session.Engine);
+        }
+
+        void HighlightCaster(CardView card)
+        {
+            if (Heroes == null || Session == null) return;
+            var def = Session.Engine.Rules.Cards[Session.Engine.Hand[card.HandIndex].CardIndex];
+            for (int i = 0; i < Heroes.Length; i++)
+                if (Heroes[i] != null)
+                    Heroes[i].SetCaster(!def.TeamCard && (int)def.Owner == i);
+        }
+
+        void ShowHint(string text)
+        {
+            if (HintText != null)
+                HintText.text = text;
+        }
+
+        public void ClearHints()
+        {
+            if (Tooltip != null) Tooltip.Hide();
+            if (Aim != null) Aim.Hide();
+            if (HintText != null) HintText.text = "";
+            if (Heroes != null)
             {
-                if (PreviewText != null) PreviewText.text = "";
+                for (int i = 0; i < Heroes.Length; i++)
+                    if (Heroes[i] != null) Heroes[i].SetCaster(false);
             }
-            else if (PreviewText != null)
-                PreviewText.text = Session.Engine.ValidatePlay(_pendingHand, target == 99 ? -2 : target) ?? "取消出牌";
+        }
 
-            _drag.transform.SetParent(HandRoot, false);
-            _drag = null;
-            _pendingHand = -1;
-            Refresh();
+        Vector2 CardTop(CardView card)
+        {
+            var rt = card.transform as RectTransform;
+            Vector3[] corners = new Vector3[4];
+            rt.GetWorldCorners(corners);
+            Vector2 screen = RectTransformUtility.WorldToScreenPoint(null, (corners[1] + corners[2]) * 0.5f);
+            RectTransformUtility.ScreenPointToLocalPointInRectangle(DragLayer, screen, null, out var local);
+            return local;
         }
 
         void OnHeroClicked(int hero)
@@ -299,7 +461,7 @@ namespace CatHeroes
             var stage = FindFirstObjectByType<BattleStage>();
             if (stage == null || stage.Boss == null) return ev.position.x > Screen.width * 0.45f;
             var sp = Camera.main.WorldToScreenPoint(stage.Boss.bounds.center);
-            return Vector2.Distance(sp, ev.position) < 220f;
+            return Vector2.Distance(sp, ev.position) < 260f;
         }
     }
 }

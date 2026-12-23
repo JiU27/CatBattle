@@ -1,0 +1,6 @@
+File,Width,Height,ImageType,Left,Bottom,Right,Top,PivotX,PivotY,FillCenter
+Panel.png,128,128,Sliced,22,22,22,22,0.5,0.5,true
+Frame.png,128,128,Sliced,22,22,22,22,0.5,0.5,false
+Btn.png,128,128,Sliced,16,16,16,16,0.5,0.5,true
+Tip.png,128,128,Simple,0,0,0,0,0.26,0.5,true
+Seal.png,128,128,Simple,0,0,0,0,0.5,0.5,true

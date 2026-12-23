@@ -1,4 +1,3 @@
-using TMPro;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 using UnityEngine.UI;
@@ -14,10 +13,13 @@ namespace CatHeroes
         public Slider SfxSlider;
         public Toggle ShakeToggle;
         public Toggle NumbersToggle;
+        public UiModalStack Modals;
 
         void Start()
         {
             GameSession.Config = Config;
+            if (Modals == null)
+                Modals = FindFirstObjectByType<UiModalStack>();
             if (RulesPanel != null) RulesPanel.SetActive(false);
             if (SettingsPanel != null) SettingsPanel.SetActive(false);
             if (MusicSlider != null)
@@ -43,16 +45,25 @@ namespace CatHeroes
             BindButton("StartButton", StartGame);
             BindButton("RulesButton", ToggleRules);
             BindButton("SettingsButton", ToggleSettings);
+            BindButton("RulesClose", CloseRules);
+            BindButton("SettingsClose", CloseSettings);
+        }
+
+        void OnDestroy()
+        {
+            if (Modals != null)
+                Modals.CloseAll();
         }
 
         static void BindButton(string name, UnityEngine.Events.UnityAction action)
         {
-            var go = GameObject.Find(name);
-            if (go == null) return;
-            var button = go.GetComponent<Button>();
-            if (button == null) return;
-            button.onClick.RemoveListener(action);
-            button.onClick.AddListener(action);
+            var buttons = FindObjectsByType<Button>(FindObjectsInactive.Include, FindObjectsSortMode.None);
+            foreach (var button in buttons)
+            {
+                if (button.gameObject.name != name) continue;
+                button.onClick.RemoveListener(action);
+                button.onClick.AddListener(action);
+            }
         }
 
         public void StartGame()
@@ -62,14 +73,50 @@ namespace CatHeroes
 
         public void ToggleRules()
         {
-            if (RulesPanel != null)
-                RulesPanel.SetActive(!RulesPanel.activeSelf);
+            if (RulesPanel == null) return;
+            if (RulesPanel.activeSelf) CloseRules();
+            else
+            {
+                if (Modals != null) Modals.Open(RulesPanel);
+                else RulesPanel.SetActive(true);
+                SetMenuButtons(false);
+            }
         }
 
         public void ToggleSettings()
         {
-            if (SettingsPanel != null)
-                SettingsPanel.SetActive(!SettingsPanel.activeSelf);
+            if (SettingsPanel == null) return;
+            if (SettingsPanel.activeSelf) CloseSettings();
+            else
+            {
+                if (Modals != null) Modals.Open(SettingsPanel);
+                else SettingsPanel.SetActive(true);
+                SetMenuButtons(false);
+            }
+        }
+
+        public void CloseRules()
+        {
+            if (Modals != null) Modals.Close(RulesPanel);
+            else if (RulesPanel != null) RulesPanel.SetActive(false);
+            SetMenuButtons(true);
+        }
+
+        public void CloseSettings()
+        {
+            if (Modals != null) Modals.Close(SettingsPanel);
+            else if (SettingsPanel != null) SettingsPanel.SetActive(false);
+            SetMenuButtons(true);
+        }
+
+        static void SetMenuButtons(bool on)
+        {
+            string[] names = { "StartButton", "RulesButton", "SettingsButton" };
+            foreach (var name in names)
+            {
+                var go = GameObject.Find(name);
+                if (go != null) go.SetActive(on);
+            }
         }
     }
 }
