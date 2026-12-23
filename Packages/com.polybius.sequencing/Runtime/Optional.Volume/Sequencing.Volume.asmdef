@@ -1,0 +1,25 @@
+{
+  "name": "Sequencing.Volume",
+  "rootNamespace": "",
+  "references": [
+    "Sequencing",
+    "Unity.RenderPipelines.Core.Runtime"
+  ],
+  "includePlatforms": [],
+  "excludePlatforms": [],
+  "allowUnsafeCode": false,
+  "overrideReferences": false,
+  "precompiledReferences": [],
+  "autoReferenced": true,
+  "defineConstraints": [
+    "SEQUENCING_SRP_VOLUME"
+  ],
+  "versionDefines": [
+    {
+      "name": "com.unity.render-pipelines.core",
+      "expression": "12.0.0",
+      "define": "SEQUENCING_SRP_VOLUME"
+    }
+  ],
+  "noEngineReferences": false
+}

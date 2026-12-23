@@ -1,0 +1,31 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 50d85071a8e56c34194e26bb665c1645, type: 3}
+  m_Name: BattleConfig
+  m_EditorClassIdentifier: CatHeroes.Runtime::CatHeroes.BattleConfig
+  Seed: 27
+  EnergyPerTurn: 3
+  OpeningDraw: 5
+  DrawPerTurn: 2
+  HandLimit: 8
+  MaxTurns: 10
+  ShieldCap: 30
+  ComboBonus: 5
+  Heroes:
+  - {fileID: 11400000, guid: 0a66d521aad91d645951c4a75e28726d, type: 2}
+  - {fileID: 11400000, guid: 111b805f5b9b4dc408e34b223914ec55, type: 2}
+  - {fileID: 11400000, guid: bdd07c7ad7bd61041a372d3e9d439af1, type: 2}
+  Boss: {fileID: 11400000, guid: 6465f44d157158b4eadf4589a82ce9be, type: 2}
+  Deck: {fileID: 11400000, guid: bc7bb04226c470a44af840fe5ff2bc6d, type: 2}
+  Profile: {fileID: 11400000, guid: 23a9a2d010c6c7f4aa16da04dad11804, type: 2}
+  Background: {fileID: 21300000, guid: ec4530aff6d2d0141853d6dbbc21838b, type: 3}
+  DivineFx: {fileID: 21300000, guid: 8356526e07727aa4a9195ed522da7c16, type: 3}

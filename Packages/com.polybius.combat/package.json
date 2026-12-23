@@ -1,0 +1,13 @@
+{
+  "name": "com.polybius.combat",
+  "displayName": "Polybius Combat",
+  "version": "1.0.0",
+  "unity": "2022.3",
+  "description": "Turn-based card combat kernel extracted from Polybius: turns, energy, piles, card effect resolution without animation, and enemy intents. No buffs, tokens, or presentation.",
+  "keywords": ["combat", "cards", "turns", "intents", "deckbuilder"],
+  "author": {
+    "name": "Polybius"
+  },
+  "dependencies": {},
+  "hideInEditor": false
+}

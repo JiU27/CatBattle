@@ -1,0 +1,155 @@
+<!DOCTYPE html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>猫咪英雄 · 战斗实验室</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f3f4ee;color:#192f2e;font:14px/1.55 system-ui,"Microsoft YaHei",sans-serif}header{background:#123d39;color:white}main,.wrap{max-width:1190px;margin:auto;padding:20px}h1,h2,h3,p{margin:0 0 10px}h1{font-size:22px}h2{font-size:19px}h3{font-size:15px}small,.hint{color:#607772;font-size:12px}.row,.wrap,nav{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.wrap{justify-content:space-between}nav button{background:none;color:#d5e6df;border:0}button,select,input{border:1px solid #cfdbd3;background:white;color:inherit;border-radius:8px;font:inherit;padding:8px 11px}button,select{cursor:pointer}button:hover:not(:disabled){border-color:#00765c;box-shadow:0 2px 6px #16383224}button:disabled{opacity:.44;cursor:default}.on,.go{background:#daf68a;color:#17392d;border-color:transparent;font-weight:700}.dark{background:#146451;color:white}.box,details{background:#fff;border:1px solid #dce3db;padding:18px;border-radius:15px;margin:14px 0;overflow:auto}summary{cursor:pointer;font-weight:bold}summary+*{margin-top:12px}.tag{background:#e7eee7;border-radius:6px;padding:4px 8px;color:#356055;font-size:12px}.grid{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(170px,1fr))}.metric{border-radius:12px;background:#e9f1ec;padding:14px}.metric:first-child{background:#173f39;color:#fff}.metric b{display:block;font-size:26px;font-variant-numeric:tabular-nums}table{width:100%;border-collapse:collapse;white-space:nowrap;text-align:left;font-variant-numeric:tabular-nums}th,td{padding:9px;border-bottom:1px solid #e6ebe6}th{font-size:12px;color:#54736a;background:#f4f7f4}tr:hover td{background:#f4f8ec}input[type=number]{width:76px}input[type=range],progress{accent-color:#158368;max-width:145px}progress{width:100%;max-width:none}label{display:inline-flex;align-items:center;gap:7px;flex-wrap:wrap}.spread{justify-content:space-between}.bar{height:8px;border-radius:6px;background:#becdc555;overflow:hidden;margin:8px 0}.bar i{display:block;height:100%;background:#53b394}.board{background:#163e39;color:#fff;padding:20px;border-radius:16px;margin-top:12px}.board .bar i{background:#ddf58d}.hero{color:#1c3932;text-align:left;background:#f5f9f3;padding:14px}.target{border:2px solid #f8a352}.cards{display:flex;gap:8px;overflow:auto;padding:10px 0}.card{flex:1;min-width:112px;max-width:170px;text-align:left;border-top:5px solid #618584;padding:10px;min-height:145px}.card b{display:block;font-size:16px;margin:12px 0}.hot{background:#ffe6bb;border-color:#dc9144}.warn{color:#a54d26}.end{background:#fff4d7;padding:15px;border-radius:10px}#msg{color:#8d4c24;margin:8px 0}.scroll{overflow:auto}.log{max-height:175px;overflow:auto}footer{padding:12px 0;color:#627971;font-size:12px} @media(max-width:720px){main,.wrap{padding:10px}.grid{grid-template-columns:repeat(2,1fr)}.box{padding:12px}button{padding:8px}.board{padding:12px}}
+</style>
+<header><div class=wrap><h1><span style="color:#dafa87">◆</span> 猫咪英雄　<span style="font-weight:400">战斗实验室</span></h1><nav id=nav></nav></div></header>
+<main><div class="row spread"><div class=row><b>零费位</b><select id=variant></select><span class=tag id=profile></span></div><span class=hint>本地运行　/　固定战斗种子 27　/　GDD 0.11</span></div><div id=msg role=status></div><article id=view></article><footer>CAT HERO　·　数值原型 0.3　／　模拟与试玩共用规则。页面关闭前请导出重要记录。</footer></main>
+<script>
+const $=id=>document.getElementById(id), esc=x=>String(x).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('"','&quot;'),copy=x=>JSON.parse(JSON.stringify(x)),sum=a=>a.reduce((x,y)=>x+y,0),zeros=n=>Array(n).fill(0),heroes=['橘猫战士','黑猫刺客','白猫祭司','全队'],ais=['随机','激进','防守','均衡','专家'],letters='ABCDE',base={armorOn:true,ignite:false,armor:30,hp:[80,55,60],pass:[5,5,5],boss:200,normal:30,heavy:40,charge:50,cycle:'普蓄重',burn:3,dur:2,cap:30,combo:5,extra:10,err:[0,12,12,10,3],cards:[
+['W01','爪击',0,'物理',1,12,1],['W02','铁尾防御',0,'物理',1,12,2],['W03','火焰爪',0,'火',2,18,1],['A01','爪击',1,'物理',1,12,1],['A02','风刃',1,'风',1,10,2],['P01','爪击·水',2,'水',1,10,1],['P02','水幕',2,'水',1,10,1],['P03','治愈呼噜',2,'自然',1,10,2],['T01','喵神降临',3,'火',3,10,1],['X-A','挑衅',0,'物理',0,0,1],['A03','迅爪',1,'物理',0,8,1],['X-C','水弹',2,'水',0,6,1],['X-D','自然祝福',2,'自然',0,5,1],['X-E','疾风换手',1,'风',0,1,1]]}
+let cfg=copy(base),v=0,tab=0,game,sel=-1,results=[],ri=0,ai=3,n=20,historyList=[],busy=false,stop=false,label='默认配置',compare=false
+try{historyList=JSON.parse(localStorage.getItem('catlab01')||'[]')}catch{}
+const indices=v=>[0,1,2,3,4,5,6,7,8,9+v],atk=i=>[0,2,3,4,5,8,10,11].includes(i),name=i=>base.cards[i][1],variant=i=>letters[i]+' · '+name(9+i),rng=x=>()=>{x^=x<<13;x^=x>>>17;x^=x<<5;return (x>>>0)/4294967296}
+function start(c,k,manual=false){
+let s={c,k,t:1,e:3,h:c.hp.slice(),b:c.boss,bs:0,fire:zeros(3),sh:zeros(3),burn:0,taunt:-1,buff:zeros(3),hits:0,charged:false,deck:[],hand:[],bin:[],out:'',deal:zeros(3),taken:zeros(3),first:-1,draws:zeros(14),used:zeros(14),age:zeros(14),shuffle:rng(27^0x739a501),damage:rng(27^0x5481721),log:manual?[]:null,path:[]}
+for(let i of indices(k))for(let j=0;j<c.cards[i][6];j++)s.deck.push(i)
+mix(s);draw(s,5);return s}
+function note(s,x){if(s.log)s.log.unshift('T'+s.t+'　'+x)}
+function mix(s){for(let i=s.deck.length-1;i>0;i--){let j=Math.floor(s.shuffle()*(i+1));[s.deck[i],s.deck[j]]=[s.deck[j],s.deck[i]]}}
+function draw(s,num){while(num--){if(!s.deck.length){s.deck=s.bin;s.bin=[];mix(s)}if(!s.deck.length)return;let i=s.deck.pop();s.draws[i]++;if(s.hand.length==8){s.bin.push(i);note(s,'爆牌 '+name(i))}else s.hand.push({i,t:s.t})}}
+const alive=s=>[0,1,2].filter(j=>s.h[j]>0),low=s=>alive(s).filter(j=>s.h[j]===Math.min(...alive(s).map(a=>s.h[a]))),own=i=>base.cards[i][2],need=i=>[1,6,7,9,12].includes(i)
+function targets(s,i){return i===7?low(s):need(i)?alive(s):[-1]}
+function intent(s){let a=s.c.cycle[(s.t-1)%s.c.cycle.length],d=a==='普'?s.c.normal:a==='蓄'?0:Math.round(s.c.heavy*(s.charged?1+s.c.charge/100:1)),j=a==='蓄'?-1:s.taunt>=0?s.taunt:alive(s).sort((x,y)=>(s.h[x]-s.h[y])*(a==='普'?-1:1))[0];return {a,d,j}}
+function finish(s,out){s.out=out;for(let x of s.hand)s.age[x.i]+=s.t-x.t;note(s,out)}
+function hurt(s,j,d,reason){
+let block=Math.min(d,s.sh[j]),hp=Math.min(s.h[j],d-block)
+s.sh[j]-=block;s.h[j]-=hp;s.taken[j]+=hp;note(s,heroes[j]+' · '+reason+'　盾 −'+block+'　HP −'+hp)
+if(!s.h[j]){s.fire[j]=0;if(s.first<0)s.first=j;note(s,heroes[j]+' 阵亡');for(let x of s.hand)if(own(x.i)===j)s.age[x.i]+=s.t-x.t;s.hand=s.hand.filter(x=>own(x.i)!==j);for(let p of ['deck','bin'])s[p]=s[p].filter(i=>own(i)!==j);if(!sum(s.h))return finish(s,'团灭')}}
+function end(s){
+s.path.push('/');let c=s.c
+if(s.burn){let block=Math.min(s.bs,c.burn),d=Math.min(c.burn-block,s.b);s.bs-=block;s.deal[0]+=d;s.b-=d;s.burn--;note(s,'鼠王燃烧　盾 −'+block+'　HP −'+d);if(!s.b)return finish(s,'胜利')}
+let reduced=false
+for(let l of alive(s))if(s.fire[l]){
+s.fire[l]--;if(l===0)reduced=true
+hurt(s,l,Math.max(0,3-(l===0?c.pass[0]:0)),'燃烧');if(s.out)return}
+let {a,d,j}=intent(s)
+if(a==='蓄'){s.charged=true;let gain=c.armorOn?Math.min(c.armor,Math.max(0,c.cap-s.bs)):0;s.bs+=gain;note(s,'鼠王蓄力'+(c.armorOn?'　护盾 +'+gain:''))}else{
+if(a==='重')s.charged=false
+hurt(s,j,Math.max(0,d-(j===0&&!reduced?c.pass[0]:0)),a==='重'?'重击':'普攻')
+if(s.out)return
+if(a==='普'&&c.ignite&&s.h[j]){s.fire[j]+=2;note(s,heroes[j]+' 燃烧 +2 轮（每轮 3）')}}
+if(s.t===10)return finish(s,'超时')
+s.t++;s.e=3;s.taunt=-1;s.buff=zeros(3);s.hits=0;draw(s,2)}
+function strike(s,i,r,apply=false){
+let shield=s.bs,b=s.b,c=s.c,card=c.cards[i],o=own(i),team=i===8,seq=team?alive(s):[o],mult=card[3]==='火'?1.5:card[3]==='水'?.75:1
+for(let [k,j] of seq.entries()){
+let d=Math.round(card[5]*mult*(apply?.95+s.damage()*.1:r))+(j===1&&b<c.boss/2?c.pass[1]:0)+(k===seq.length-1?((s.hits>=2?c.combo:0)+(team?(s.burn?c.extra:0):s.buff[j])):0)
+let block=Math.min(shield,d);shield-=block;d-=block;if(apply)s.deal[j]+=Math.min(b,d);b-=d;if(b<=0)break}
+if(apply){if(shield<s.bs)note(s,'鼠王护盾 −'+(s.bs-shield));s.bs=shield}return s.b-b}
+function play(s,p,j){
+if(p<0)return end(s)
+let x=s.hand[p],i=x.i,card=s.c.cards[i],val=card[5],o=own(i)
+if(card[4]>s.e||!targets(s,i).includes(j))throw Error('非法行动')
+s.hand.splice(p,1);s.used[i]++;s.age[i]+=s.t-x.t;s.e-=card[4];s.path.push(i+'.'+j);let txt=card[1]+(j>=0?' → '+heroes[j]:'')
+if(atk(i)){let d=strike(s,i,1,true);s.b=Math.max(0,s.b-d);s.hits++;txt+=' −'+d;if(i!==8)s.buff[o]=0;if(!s.b){note(s,txt);return finish(s,'胜利')}if(i===2)s.burn+=s.c.dur;if(i===4)draw(s,1)}
+else if(i===1||i===6){s.sh[j]=Math.min(s.c.cap,s.sh[j]+val);if(i===6&&s.fire[j]){s.fire[j]=0;txt+=' · 清除燃烧'}}
+else if(i===7)s.h[j]=Math.min(s.c.hp[j],s.h[j]+val+s.c.pass[2])
+else if(i===9)s.taunt=j
+else if(i===12)s.buff[j]+=val
+else if(i===13){draw(s,1);if(s.hand.length)s.pending=true}
+note(s,txt);if(!s.pending)s.bin.push(i)}
+function discard(s,p){let x=s.hand.splice(p,1)[0];s.age[x.i]+=s.t-x.t;s.bin.push(x.i,13);s.pending=false;s.path.push('d'+x.i);note(s,'弃置 '+name(x.i))}
+function choose(s,a,R){
+let c=s.c,risk=intent(s),opts=[[-1,-1,0]],focus=[0,.17,2,1,1.15][a],error=R()<c.err[a]/100
+if(s.pending){let values=s.hand.map(x=>atk(x.i)?(x.i===8&&s.burn?90:40):x.i===7&&sum(s.h)===sum(c.hp)?0:10);return discard(s,error||!a?Math.floor(R()*values.length):values.indexOf(Math.min(...values)))}
+for(let p=0;p<s.hand.length;p++){
+let i=s.hand[p].i,card=c.cards[i],cost=card[4],val=card[5];if(cost>s.e)continue
+for(let j of targets(s,i)){
+let score=0,threat=risk.j===j?Math.max(0,risk.d-(j===0?c.pass[0]:0)-s.sh[j]):0,dead=threat>=s.h[j],other=s.hand.filter((_,k)=>k!==p)
+if(atk(i)){
+let d=strike(s,i,1);let absorb=Math.min(s.bs,strike({...s,bs:0},i,1));score=d+absorb-Math.max(0,cost-1)*5+(i===2?c.burn*c.dur+(other.some(x=>x.i===8)?4:0):0)+(i===4?4:0)
+if(d>=s.b)score+=300
+if(i===8&&!s.burn&&s.t<9&&other.some(x=>x.i===2))score-=17
+if(a===4){
+let best=0,after={...s,bs:s.bs-absorb,b:s.b-d,hits:s.hits+1,burn:s.burn+(i===2?c.dur:0),buff:s.buff.slice()};after.buff[own(i)]=0
+for(let x of other)if(atk(x.i)&&c.cards[x.i][4]+cost<=s.e&&after.b>0)best=Math.max(best,strike(after,x.i,1))
+score+=best*.82+(best&&best>=after.b?120:0)
+}}
+else if(i===1||i===6)score=focus*(Math.min(c.cap-s.sh[j],val)*(threat?1.1:.28)+(dead&&threat-s.h[j]<val?54:0))
+else if(i===7)score=focus*(Math.min(c.hp[j]-s.h[j],val+c.pass[2])*.85+(dead?47:0))
+else if(i===9)score=risk.j>=0&&risk.j!==j?focus*(s.h[j]+s.sh[j]-s.h[risk.j]-s.sh[risk.j]+(j===0?c.pass[0]:0))*.5:-5
+else if(i===12)score=other.some(x=>own(x.i)===j&&atk(x.i)&&c.cards[x.i][4]<=s.e)?64:-3
+else if(i===13)score=s.hand.length>1?9:-4
+if(i===6&&s.fire[j])score+=3*s.fire[j]*focus;opts.push([p,j,score])}}
+let action=!a||error?opts[Math.floor(R()*opts.length)]:opts.sort((x,y)=>y[2]-x[2])[0]
+play(s,action[0],action[1])}
+function row(c,k,a,count,title){return {c,k,a,count,title,games:[],win:0,turn:0,hp:0,mid:0,wipe:0,paths:new Set(),death:zeros(3),first:zeros(3),deal:zeros(3),taken:zeros(3),draws:zeros(14),used:zeros(14),age:zeros(14)}}
+function sim(r,m){
+let s=start(r.c,r.k),R=rng(Math.imul(m+1,2654435761)^0x4ab531)
+for(let z=0;!s.out;z++){if(z>=500)throw Error('行动超过安全上限，请检查零费抽牌循环');choose(s,r.a,R)}
+let win=s.out==='胜利';r.win+=+win;r.mid+=+(win&&s.t>=6&&s.t<=8);r.wipe+=+(s.out==='团灭');r.turn+=s.t;r.hp+=sum(s.h);r.paths.add(s.path.join(','))
+s.h.forEach((h,j)=>{r.death[j]+=+(h===0);r.first[j]+=+(s.first===j)})
+for(let key of ['deal','taken','used','draws','age'])s[key].forEach((x,j)=>r[key][j]+=x)
+r.games.push([m+1,s.out,s.t,sum(s.h),s.b,s.first<0?'无':heroes[s.first],s.path.join(',')])}
+const pct=(x,y)=>y?(100*x/y).toFixed(1)+'%':'—',avg=(x,y)=>y?(x/y).toFixed(2):'—',options=(list,i)=>list.map((x,j)=>'<option value="'+j+'" '+(i==j?'selected':'')+'>'+esc(x)+'</option>').join(''),tbl=(head,rows)=>'<div class=scroll><table><thead><tr>'+head.split(' ').map(x=>'<th>'+x+'</th>').join('')+'</tr></thead><tbody>'+rows.map(xs=>'<tr>'+xs.map(x=>'<td>'+x+'</td>').join('')+'</tr>').join('')+'</tbody></table></div>',btn=(t,fn,cl='')=>'<button class="'+cl+'" onclick="'+fn+'">'+t+'</button>',box=x=>'<section class=box>'+x+'</section>',bar=(x,y)=>'<div class=bar><i style="width:'+100*x/y+'%"></i></div>'
+function message(t){$('msg').textContent=t}
+function top3(r){return indices(r.k).filter(i=>r.used[i]).sort((x,y)=>r.used[y]-r.used[x]).slice(0,3).map(i=>r.c.cards[i][0]+' '+name(i)+' ×'+r.used[i]).join('　')}
+function desc(s,i){let c=s.c,x=c.cards[i],d=x[5]
+if(atk(i))return '预计 '+strike(s,i,.95)+'–'+strike(s,i,1.05)+(s.bs?' 扣血（扣盾后）':' 伤害')+(i===4?' · 抽 1':i===2?' · 燃烧 '+c.dur+' 轮':i===8?' · 共斗':'')
+return i===7?'最低 HP 回复 '+(d+c.pass[2]):i===9?'嘲讽至本轮结束':i===12?'本轮下一次个人攻击 +'+d:i===13?'抽 1 弃 1':'护盾 +'+d+(i===6?' · 净化':'')}
+function battle(){
+let s=game,{a,d,j}=intent(s),i=s.hand[sel]?.i,tar=i==null?[]:targets(s,i)
+$('view').innerHTML='<div class="row spread"><h2>手动试玩　'+s.t+' / 10　<small>'+mods(s.c)+'</small></h2>'+btn('同种子重开','resetGame()')+'</div><div class=board><div class="row spread"><h2>机械鼠王　'+s.b+' / '+s.c.boss+'　盾 '+s.bs+'</h2><span>风属性　火 ×1.5　水 ×0.75　燃烧 '+s.burn+' 轮</span></div>'+bar(s.b,s.c.boss)+'<p>'+(s.out||('本轮 · '+({普:'普攻',重:'重击',蓄:'蓄力'}[a])+(j>=0?' '+d+' → '+heroes[j]:'')+(a==='蓄'&&s.c.armorOn?' · 加盾 '+Math.min(s.c.armor,s.c.cap-s.bs):a==='普'&&s.c.ignite?' · 燃烧 3 × 2':'')+'　下一轮 · '+(s.t===10?'—':s.c.cycle[s.t%s.c.cycle.length])))+'</p><div class=grid>'+heroes.slice(0,3).map((h,l)=>'<button class="hero '+(l===j?'target':'')+(tar.includes(l)?' hot':'')+'" '+(tar.includes(l)?'onclick="use('+l+')"':'disabled style="opacity:'+(s.h[l]?1:.45)+'"')+'>'+h+(j===l?' ◀':'')+'　盾 '+s.sh[l]+(s.fire[l]?'　🔥 3 × '+s.fire[l]:'')+bar(s.h[l],s.c.hp[l])+s.h[l]+' / '+s.c.hp[l]+(s.buff[l]?'　增伤 +'+s.buff[l]:'')+'</button>').join('')+'</div></div>'
++$result(s,i)+box('<div class=log>'+(s.log.join('<br>')||'点击手牌，再点击目标或确认出牌。橙框为鼠王攻击目标。')+'</div>')
+}
+function $result(s,i){
+if(s.out)return '<p class=end>'+s.out+'　剩余 HP '+sum(s.h)+'　造成 '+sum(s.deal)+'　承受 '+sum(s.taken)+'</p>'
+return '<div class="row spread" style="margin-top:15px"><b>能量 '+s.e+'/3　攻击 '+s.hits+' 次　'+(s.hits>=2?'下一击 +'+s.c.combo:'')+'</b><span>抽牌堆 '+s.deck.length+'　弃牌堆 '+s.bin.length+'</span>'+(s.pending?'请选择弃牌':btn('结束回合','end(game);sel=-1;battle()','dark'))+'</div><div class=cards>'+s.hand.map((x,p)=>{let c=s.c.cards[x.i];return '<button class="card '+(p===sel?'hot':'')+'" '+(c[4]>s.e&&!s.pending?'disabled':'')+' onclick="pick('+p+')">'+c[4]+' 费 · '+c[3]+'<br><small>'+heroes[c[2]]+'</small><b>'+c[1]+'</b>'+desc(s,x.i)+'</button>'}).join('')+'</div>'+(i!=null?'<div class=row>'+(need(i)?'选择上方高亮头像':btn('确认使用 '+name(i),'use(-1)','go'))+btn('取消','sel=-1;battle()')+'</div>':'')}
+function pick(p){if(game.pending)discard(game,p);else sel=sel===p?-1:p;battle()}
+function use(j){play(game,sel,j);sel=-1;battle()}
+function resetGame(){game=start(copy(cfg),v,true);sel=-1;battle()}
+function render(){
+$('profile').textContent=label;$('variant').innerHTML=options(zeros(5).map((_,i)=>variant(i)),v)
+$('nav').innerHTML=['批量模拟','手动试玩','数值编辑','方案历史'].map((x,j)=>btn(x,'goto('+j+')',tab===j?'on':'')).join('')
+if(tab===0)dashboard();else if(tab===1)game?battle():resetGame();else if(tab===2)edit();else historyPage()}
+function goto(j){if(busy)return;tab=j;message('');render()}
+$('variant').onchange=e=>{v=+e.target.value;game=null;render()}
+function mods(c){return [c.armorOn?'蓄力盾 +'+c.armor:'',c.ignite?'鼠王普攻点燃目标猫 3×2':''].filter(Boolean).join(' / ')||'原版行为'}
+function toggle(k,on){cfg[k]=on;change();render()}
+function extras(){return box('<div class="row spread"><h3>鼠王 · 额外行为</h3><span class=tag>'+mods(cfg)+'</span></div><div class=row><label><input type=checkbox id=armorOn '+(cfg.armorOn?'checked':'')+' onchange="toggle(this.id,this.checked)">蓄力时叠盾</label><label>每次 +<input type=number min=1 max=100 value="'+cfg.armor+'" onchange="setVal(this, &quot;armor&quot;);render()"></label><label><input type=checkbox id=ignite '+(cfg.ignite?'checked':'')+' onchange="toggle(this.id,this.checked)">鼠王普攻给被击中的猫附加燃烧 · 3 点 × 2 回合</label></div><div class=hint>两项独立，下一次模拟或试玩生效。鼠王护盾跨轮保留，共用护盾上限 '+cfg.cap+'。仅鼠王循环中的「普」对本次攻击目标施加燃烧，蓄力和重击不施加。普攻即使被盾挡住也点燃，次轮玩家行动结束时起跳伤，重复施加延长持续时间。水幕可净化。</div>')}
+function dashboard(){
+$('view').innerHTML=extras()+box('<div class="row spread"><h2>模拟对照</h2><span class=tag>每组独立统计 · 目标胜率 50–70%</span></div><div class=row><label>策略<select onchange="ai=+this.value">'+options([...ais,'全部五种'],ai)+'</select></label><label>每组局数<select onchange="n=+this.value">'+[20,100,1000].map(x=>'<option '+(x===n?'selected':'')+'>'+x+'</option>').join('')+'</select></label>'+btn('运行当前方案','run(false)','dark')+btn('对照五种零费牌','run(true)','go')+'</div>'+(historyList.length?'<p><label>与当前配置对照 <select id=other>'+options(historyList.map(x=>x.title+' · '+x.time),0)+'</select></label> '+btn('对比两个版本','run(false,true)')+'</p>':'')+'<p class=hint>固定同一战斗开局，仅 AI 决策变化。第 i 局在各方案复用同一决策随机流。下方为最近一次运行快照。</p><div id=progress></div>')+'<div id=output></div>'+help()
+report()}
+function help(){return '<details><summary>决策方法与统计口径</summary><p>AI 只读当前手牌、可见状态与意图。鼠王护盾抵挡攻击与燃烧。我方燃烧也可被盾吸收，战士首次减伤会优先抵扣本轮燃烧。先结算鼠王燃烧，再结算我方燃烧，随后重新确定攻击目标。每次从合法行动和结束回合中选择。随机型均匀抽取，其他策略按预期伤害、击杀、治疗与防御价值评分，平分按手牌顺序。激进、防守、均衡、专家的防御系数分别为 0.17、2、1、1.15。专家额外前瞻一张可负担的攻击牌，不预知抽牌或随机结果。失误时均匀抽取合法行动，可能仍选中原行动。</p><p>胜率与 6–8 回合胜率均以全部对局为分母。失败构成仅统计败局。轨迹按有序出牌、目标、弃牌与回合结束去重。抽取含爆牌，滞留按每次抽取至打出、弃置、阵亡或终局间跨越的轮数计算。伤害为实际扣血，燃烧归战士，共斗分段归各角色，条件奖励归末段。首亡率以全部局为分母。相同轨迹重复不会增加策略覆盖。</p><p>试玩为点击式规则原型。治疗仅限最低 HP 者，护盾上限跨回合保留。自然祝福仅作用于个人攻击；挑衅在蓄力轮也到期。</p></details>'}
+async function run(all,pair=false){
+if(busy)return;busy=true;stop=false;results=[];ri=0;message('');let saved=pair?historyList[+$('other').value]:null,total=(pair?2:all?5:1)*(ai===5?5:1)*n,q=0
+document.querySelectorAll('button,select,input').forEach(x=>x.disabled=true)
+$('progress').innerHTML='<progress id=pr max='+total+'></progress><span id=status></span> '+btn('停止','stop=true')
+try{for(let a of ai===5?[0,1,2,3,4]:[ai])for(let k of pair?[v,-1]:all?[0,1,2,3,4]:[v]){
+let r=k<0?row(copy(saved.cfg),saved.v,a,n,saved.title):row(copy(cfg),k,a,n,label);results.push(r)
+for(let m=0;m<n;m++){sim(r,m);q++;if(q%20===0){$('pr').value=q;$('status').textContent=q+' / '+total+'　'+variant(r.k)+' · '+ais[a]+'　胜率 '+pct(r.win,m+1)+'　平均 '+avg(r.turn,m+1)+' 回合';await new Promise(z=>setTimeout(z,0));if(stop)return}}
+}}catch(e){message(e.message)}finally{busy=false;document.querySelectorAll('button,select,input').forEach(x=>x.disabled=false);$('progress').textContent=(stop?'已停止':'已运行')+' '+q+' 局';results=results.filter(x=>x.games.length);report()}}
+function report(){
+let r=results[ri];if(!r){$('output').innerHTML=box('<h2>先测一组，或直接对照五套方案</h2><p>推荐从均衡型 20 局开始。选择结果行可查看卡牌使用、角色贡献和失败原因。</p>'+btn('试跑 20 局','ai=3;n=20;dashboard();run(false)','dark'));return}
+let z=r.games.length,f=z-r.win
+$('output').innerHTML=box('<div class="row spread"><b>'+esc(r.title)+'　/　'+results.length+' 组</b><div>'+btn('逐局 CSV','csv()')+' '+btn('完整 JSON','json()')+'</div></div>'+tbl('配置 零费方案 策略 局数 胜率 平均回合 6–8轮胜率 不同轨迹',results.map((x,j)=>{let t=x.games.length;return [esc(x.title)+'<br><small>'+mods(x.c)+'</small>',btn(variant(x.k),'ri='+j+';report()',ri===j?'on':''),ais[x.a],t,pct(x.win,t)+bar(x.win,t),avg(x.turn,t),pct(x.mid,t),x.paths.size]})))+box('<h2>'+variant(r.k)+'　/　'+ais[r.a]+'</h2><div class=grid>'+[['胜率',pct(r.win,z)],['平均回合',avg(r.turn,z)],['败局中超时',pct(f-r.wipe,f)],['败局中团灭',pct(r.wipe,f)]].map(x=>'<div class=metric>'+x[0]+'<b>'+x[1]+'</b></div>').join('')+'</div><p style="margin-top:12px">使用前三　'+top3(r)+'</p>'+(r.paths.size<z/2?'<p class=warn>不同决策轨迹不足一半，结果高度重复。建议检查策略或失误率。</p>':'')+tbl('角色 死亡率 场均输出 场均承伤 首亡率',heroes.slice(0,3).map((x,j)=>[x,pct(r.death[j],z),avg(r.deal[j],z),avg(r.taken[j],z),pct(r.first[j],z)]))+'<h3 style="margin-top:18px">卡牌表现</h3>'+tbl('卡牌 抽取 使用 使用率 平均滞留轮数',indices(r.k).map(i=>[r.c.cards[i][0]+' '+name(i),r.draws[i],r.used[i],pct(r.used[i],r.draws[i]),avg(r.age[i],r.draws[i])]))+'<small>逐局剩余 HP 见 CSV，平均剩余 HP 见 JSON。</small>')}
+function saveFile(filename,content,type){let link=document.createElement('a');link.href=URL.createObjectURL(new Blob([content],{type}));link.download=filename;link.click();setTimeout(()=>URL.revokeObjectURL(link.href),3000)}
+function csv(){let x=[['配置','方案','策略','战斗种子','额外行为','局号','结果','回合','剩余HP','鼠王HP','首亡','操作轨迹']];for(let r of results)for(let g of r.games)x.push(['版本 '+r.title.replaceAll(String.fromCharCode(34),''),variant(r.k),ais[r.a],27,mods(r.c),...g]);saveFile('CatLab.csv','\ufeff'+x.map(y=>y.map(z=>'"'+z+'"').join(',')).join('\r\n'),'text/csv')}
+function json(){saveFile('CatLab.json',JSON.stringify({version:'0.3',seed:27,ai:ais,history:historyList,columns:['局号','结果','回合','剩余HP','鼠王HP','首亡','轨迹'],results:results.map(r=>({...r,paths:r.paths.size,top:top3(r),averageHP:r.hp/r.games.length,winRate:r.win/r.games.length}))},null,2),'application/json')}
+function change(){label='未保存修改';$('profile').textContent=label;game=null}
+function control(title,key,min,max){
+let x=key.split('.').reduce((o,i)=>o[i],cfg)
+return '<div><b>'+title+'</b><br><input type=range min='+min+' max='+max+' value='+x+' oninput="this.nextElementSibling.value=this.value;setVal(this,\''+key+'\')"><input type=number min='+min+' max='+max+' value='+x+' onchange="setVal(this,\''+key+'\');this.previousElementSibling.value=this.value"></div>'}
+function setVal(el,key){let j=key.split('.'),p=j.pop(),o=j.reduce((a,i)=>a[i],cfg);o[p]=Math.min(+el.max,Math.max(+el.min,Math.round(+el.value)));el.value=o[p];change()}
+function edit(){
+let b=(i,j,max)=>'<input type=number min=0 max='+max+' value='+cfg.cards[i][j]+' onchange="setVal(this,\'cards.'+i+'.'+j+'\')">'
+$('view').innerHTML='<div class="row spread"><h2>数值编辑</h2>'+btn('恢复默认','defaults()')+'</div>'+extras()+box('<h3>队伍与规则</h3><div class=grid>'+heroes.slice(0,3).map((x,i)=>control(x+' HP','hp.'+i,1,250)+control(['首次减伤','收割加成','治疗加成'][i],'pass.'+i,0,30)).join('')+[['鼠王 HP','boss',1,800],['普攻','normal',0,100],['重击','heavy',0,150],['蓄力加成 %','charge',0,200],['护盾上限','cap',0,100],['火焰爪燃烧伤害','burn',0,30],['火焰爪燃烧时长','dur',1,10],['连击加成','combo',0,30],['共斗燃烧奖励','extra',0,50]].map(x=>control(...x)).join('')+'</div><p><label>意图循环 <input value="'+cfg.cycle+'" maxlength=12 onchange="if(/^[普蓄重]+$/.test(this.value)){cfg.cycle=this.value;change()}else this.value=cfg.cycle"></label>　只填普、蓄、重</p>')+box('<h3>AI 失误率（%）</h3><div class=grid>'+ais.slice(1).map((x,i)=>control(x,'err.'+(i+1),0,100)).join('')+'</div><small>随机型本身已均匀随机。其余策略失误时改为随机选择。</small>')+box('<h3>卡牌配置</h3><p class=hint>最后五行互斥，每套只放入一张零费牌。共斗数值为每名角色的贡献。</p>'+tbl('编号 名称 所属 属性 费用 效果值 数量',cfg.cards.map((x,i)=>[x[0],x[1],heroes[x[2]],x[3],i<9?b(i,4,3):0,[9,13].includes(i)?(i===9?'嘲讽':'抽弃各 1'):b(i,5,100),i<9?b(i,6,10):1])))+btn('保存为命名方案','goto(3)','dark')}
+function defaults(){v=0;cfg=copy(base);label='默认配置';game=null;render()}
+function historyPage(){
+$('view').innerHTML=box('<h2>保存当前数值快照</h2><div class=row><input id=title maxlength=60 placeholder="方案名称"><input id=reason maxlength=300 placeholder="记录调整原因" style="flex:1">'+btn('保存新版本','snapshot()','dark')+'</div><p class=hint>调整后另存，旧版本保留。载入或复制将替换当前编辑内容并重置试玩。使用当前浏览器本地存储，移动文件或清理缓存后可能无法读取。</p>')+box(historyList.length?tbl('方案 版本时间 零费位 调整原因 操作',historyList.map((x,i)=>[esc(x.title),esc(x.time),variant(x.v)+' · '+mods(x.cfg),esc(x.reason),btn('载入','loadVersion('+i+')')+' '+btn('复制','duplicate('+i+')')])):'暂无记录。先在数值编辑页调整，再保存版本。')}
+function persist(){try{localStorage.setItem('catlab01',JSON.stringify(historyList));message('已保存')}catch{message('无法写入浏览器，当前记录仅本次打开有效。')}render()}
+function snapshot(){let title=$('title').value.trim();if(!title)return message('请填写方案名称');historyList.unshift({title,reason:$('reason').value,time:new Date().toLocaleString(),cfg:copy(cfg),v});label=title;persist()}
+function loadVersion(i){let x=historyList[i];cfg={...copy(base),...copy(x.cfg)};v=x.v;label=x.title;game=null;render()}
+function duplicate(i){loadVersion(i);$('title').value=label+' 副本';$('reason').focus()}
+render()
+</script></html>

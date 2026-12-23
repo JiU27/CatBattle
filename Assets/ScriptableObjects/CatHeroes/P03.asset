@@ -1,0 +1,30 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6803c7f04779e83409494cfe10e2497a, type: 3}
+  m_Name: P03
+  m_EditorClassIdentifier: CatHeroes.Runtime::CatHeroes.CardData
+  Id: P03
+  DisplayName: "\u6CBB\u6108\u547C\u565C"
+  Owner: 2
+  TeamCard: 0
+  Element: 4
+  Cost: 1
+  Count: 2
+  Value: 10
+  Target: 2
+  Effect: 2
+  CountsAsAttack: 0
+  ApplyBurn: 0
+  DrawAfter: 0
+  CleanseBurn: 0
+  Description: "\u6CBB\u7597\u5F53\u524D\u751F\u547D\u6700\u4F4E\u7684\u53CB\u65B9"
+  Presentation: {fileID: 11400000, guid: 8781b6c2862ef504dbc4d0d17d657f22, type: 2}

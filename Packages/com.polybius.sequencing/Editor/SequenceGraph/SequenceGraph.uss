@@ -1,0 +1,107 @@
+GridBackground {
+    --grid-background-color: rgb(26, 27, 32);
+    --line-color: rgba(70, 70, 85, 0.18);
+    --thick-line-color: rgba(100, 100, 120, 0.30);
+    --spacing: 20;
+}
+
+.node {
+    min-width: 280px;
+}
+
+.node .port {
+    font-size: 13px;
+}
+
+.node .port > .unity-label,
+.node .port Label {
+    font-size: 13px;
+    color: rgb(220, 224, 232);
+}
+
+/* 步骤序号徽标 */
+.step-index-badge {
+    font-size: 11px;
+    -unity-font-style: bold;
+    -unity-text-align: middle-center;
+    min-width: 20px;
+    height: 16px;
+    margin-left: 6px;
+    margin-right: 4px;
+    align-self: center;
+    color: rgb(235, 238, 244);
+    background-color: rgba(255, 255, 255, 0.16);
+    border-top-left-radius: 8px;
+    border-top-right-radius: 8px;
+    border-bottom-left-radius: 8px;
+    border-bottom-right-radius: 8px;
+    padding-left: 4px;
+    padding-right: 4px;
+}
+
+/* 步骤标题 */
+.step-title-label {
+    font-size: 14px;
+    -unity-font-style: bold;
+    color: rgb(248, 249, 252);
+    margin-left: 2px;
+}
+
+/* 类型 chip */
+.step-type-chip {
+    font-size: 11px;
+    -unity-font-style: bold;
+    color: rgb(226, 229, 236);
+    align-self: center;
+    margin-right: 6px;
+    padding-left: 5px;
+    padding-right: 5px;
+    padding-top: 1px;
+    padding-bottom: 1px;
+    border-top-left-radius: 6px;
+    border-top-right-radius: 6px;
+    border-bottom-left-radius: 6px;
+    border-bottom-right-radius: 6px;
+}
+
+/* 已关闭 chip */
+.step-disabled-chip {
+    font-size: 11px;
+    -unity-font-style: bold;
+    color: rgb(255, 220, 190);
+    background-color: rgba(150, 90, 30, 0.85);
+    align-self: center;
+    margin-right: 6px;
+    padding-left: 5px;
+    padding-right: 5px;
+    padding-top: 1px;
+    padding-bottom: 1px;
+    border-top-left-radius: 6px;
+    border-top-right-radius: 6px;
+    border-bottom-left-radius: 6px;
+    border-bottom-right-radius: 6px;
+}
+
+/* 摘要行 */
+.step-summary-line {
+    font-size: 12px;
+    color: rgb(200, 205, 214);
+    padding-top: 1px;
+    padding-bottom: 1px;
+}
+
+/* 流程边标签：深色底板 + 语义色边框 */
+.flow-edge-label {
+    font-size: 12px;
+    -unity-font-style: bold;
+    background-color: rgba(22, 23, 28, 0.95);
+    border-width: 1px;
+    padding-left: 7px;
+    padding-right: 7px;
+    padding-top: 2px;
+    padding-bottom: 2px;
+    border-top-left-radius: 6px;
+    border-top-right-radius: 6px;
+    border-bottom-left-radius: 6px;
+    border-bottom-right-radius: 6px;
+}

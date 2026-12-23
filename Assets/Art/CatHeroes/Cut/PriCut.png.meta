@@ -1,0 +1,650 @@
+fileFormatVersion: 2
+guid: 96ba8a0689024b2489b03f52f163660a
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -1850248441793856205
+    second: PriCut_0
+  - first:
+      213: 1463316499494320143
+    second: PriCut_1
+  - first:
+      213: 3791322550069913822
+    second: PriCut_2
+  - first:
+      213: 5978380321184701156
+    second: PriCut_3
+  - first:
+      213: -5435033374402876117
+    second: PriCut_4
+  - first:
+      213: 5323987366326950845
+    second: PriCut_5
+  - first:
+      213: -1850366234665119605
+    second: PriCut_6
+  - first:
+      213: -554936074521805787
+    second: PriCut_7
+  - first:
+      213: -6156187029804041055
+    second: PriCut_8
+  - first:
+      213: -2180819054697845244
+    second: PriCut_9
+  - first:
+      213: 509037258072754651
+    second: PriCut_10
+  - first:
+      213: -4005068155225678755
+    second: PriCut_11
+  - first:
+      213: -206776137455985928
+    second: PriCut_12
+  - first:
+      213: -6373907287024559783
+    second: PriCut_13
+  - first:
+      213: -7227293559714248797
+    second: PriCut_14
+  - first:
+      213: 4163357499861354480
+    second: PriCut_15
+  - first:
+      213: 8917650062752162355
+    second: PriCut_16
+  - first:
+      213: -5256201886109664994
+    second: PriCut_17
+  - first:
+      213: -4689720588472550755
+    second: PriCut_18
+  - first:
+      213: -8559019763616638557
+    second: PriCut_19
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 1
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 7
+  spritePivot: {x: 0.5, y: 0}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: PriCut_0
+      rect:
+        serializedVersion: 2
+        x: 59
+        y: 79
+        width: 1294
+        height: 1333
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 33d38a068d89256e0800000000000000
+      internalID: -1850248441793856205
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PriCut_1
+      rect:
+        serializedVersion: 2
+        x: 169
+        y: 1223
+        width: 13
+        height: 12
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f08b3527a9ebe4410800000000000000
+      internalID: 1463316499494320143
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PriCut_2
+      rect:
+        serializedVersion: 2
+        x: 1276
+        y: 1232
+        width: 37
+        height: 17
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ed868d1a5cb7d9430800000000000000
+      internalID: 3791322550069913822
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PriCut_3
+      rect:
+        serializedVersion: 2
+        x: 1301
+        y: 1171
+        width: 38
+        height: 58
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4ea56603a3977f250800000000000000
+      internalID: 5978380321184701156
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PriCut_4
+      rect:
+        serializedVersion: 2
+        x: 1358
+        y: 1178
+        width: 15
+        height: 10
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b2de25821f1e294b0800000000000000
+      internalID: -5435033374402876117
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PriCut_5
+      rect:
+        serializedVersion: 2
+        x: 1333
+        y: 1122
+        width: 35
+        height: 40
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dbbd59e4d4a92e940800000000000000
+      internalID: 5323987366326950845
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PriCut_6
+      rect:
+        serializedVersion: 2
+        x: 1346
+        y: 1157
+        width: 7
+        height: 6
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b80986696bd2256e0800000000000000
+      internalID: -1850366234665119605
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PriCut_7
+      rect:
+        serializedVersion: 2
+        x: 1359
+        y: 1151
+        width: 14
+        height: 14
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 52cf31594987c48f0800000000000000
+      internalID: -554936074521805787
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PriCut_8
+      rect:
+        serializedVersion: 2
+        x: 1166
+        y: 1038
+        width: 93
+        height: 108
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1acb9a56384d09aa0800000000000000
+      internalID: -6156187029804041055
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PriCut_9
+      rect:
+        serializedVersion: 2
+        x: 1338
+        y: 1109
+        width: 22
+        height: 29
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 40ee45dcf9c2cb1e0800000000000000
+      internalID: -2180819054697845244
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PriCut_10
+      rect:
+        serializedVersion: 2
+        x: 1359
+        y: 1121
+        width: 19
+        height: 15
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bd98dd070b6701700800000000000000
+      internalID: 509037258072754651
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PriCut_11
+      rect:
+        serializedVersion: 2
+        x: 1360
+        y: 1073
+        width: 45
+        height: 49
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d5c5b8a8bb32b68c0800000000000000
+      internalID: -4005068155225678755
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PriCut_12
+      rect:
+        serializedVersion: 2
+        x: 1372
+        y: 1118
+        width: 6
+        height: 7
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8fa98e2d232612df0800000000000000
+      internalID: -206776137455985928
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PriCut_13
+      rect:
+        serializedVersion: 2
+        x: 988
+        y: 740
+        width: 405
+        height: 327
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 95990a5c7155b87a0800000000000000
+      internalID: -6373907287024559783
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PriCut_14
+      rect:
+        serializedVersion: 2
+        x: 1413
+        y: 1057
+        width: 19
+        height: 31
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3a783cd9cce73bb90800000000000000
+      internalID: -7227293559714248797
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PriCut_15
+      rect:
+        serializedVersion: 2
+        x: 1386
+        y: 697
+        width: 68
+        height: 100
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0f7c134769737c930800000000000000
+      internalID: 4163357499861354480
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PriCut_16
+      rect:
+        serializedVersion: 2
+        x: 1422
+        y: 787
+        width: 19
+        height: 10
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 332259dfb7bd1cb70800000000000000
+      internalID: 8917650062752162355
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PriCut_17
+      rect:
+        serializedVersion: 2
+        x: 1242
+        y: 683
+        width: 44
+        height: 28
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e19f1beab383e07b0800000000000000
+      internalID: -5256201886109664994
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PriCut_18
+      rect:
+        serializedVersion: 2
+        x: 1173
+        y: 623
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d9af144d8f3caeeb0800000000000000
+      internalID: -4689720588472550755
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PriCut_19
+      rect:
+        serializedVersion: 2
+        x: 1333
+        y: 497
+        width: 101
+        height: 93
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3a915146fd0483980800000000000000
+      internalID: -8559019763616638557
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 5e97eb03825dee720800000000000000
+    internalID: 1537655665
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      PriCut_0: -1850248441793856205
+      PriCut_1: 1463316499494320143
+      PriCut_10: 509037258072754651
+      PriCut_11: -4005068155225678755
+      PriCut_12: -206776137455985928
+      PriCut_13: -6373907287024559783
+      PriCut_14: -7227293559714248797
+      PriCut_15: 4163357499861354480
+      PriCut_16: 8917650062752162355
+      PriCut_17: -5256201886109664994
+      PriCut_18: -4689720588472550755
+      PriCut_19: -8559019763616638557
+      PriCut_2: 3791322550069913822
+      PriCut_3: 5978380321184701156
+      PriCut_4: -5435033374402876117
+      PriCut_5: 5323987366326950845
+      PriCut_6: -1850366234665119605
+      PriCut_7: -554936074521805787
+      PriCut_8: -6156187029804041055
+      PriCut_9: -2180819054697845244
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

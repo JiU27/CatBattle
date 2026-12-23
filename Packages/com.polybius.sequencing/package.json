@@ -1,0 +1,15 @@
+{
+  "name": "com.polybius.sequencing",
+  "displayName": "Sequencing",
+  "version": "1.0.0",
+  "unity": "2022.3",
+  "description": "ScriptableObject + coroutine step sequencer with Inspector list and GraphView editor. Ships generic control-flow and scene steps only.",
+  "keywords": ["sequence", "sequencer", "cutscene", "tutorial", "director"],
+  "author": {
+    "name": "Polybius"
+  },
+  "dependencies": {
+    "com.unity.inputsystem": "1.7.0"
+  },
+  "hideInEditor": false
+}

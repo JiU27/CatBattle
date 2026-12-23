@@ -1,0 +1,20 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: bd5adae704df83b41a1690f868b38454, type: 3}
+  m_Name: WarVisual
+  m_EditorClassIdentifier: CatHeroes.Runtime::CatHeroes.CharacterVisualData
+  Idle: {fileID: 21300000, guid: e40109853cd239641bc056536ad71ab7, type: 3}
+  Action: {fileID: 21300000, guid: a829e88453e3f764181b138fad5a89f6, type: 3}
+  Hurt: {fileID: 21300000, guid: 27371976336241141b217c69fb6a38f1, type: 3}
+  Danger: {fileID: 21300000, guid: b8e4cbecf611ce248af69bb236df76aa, type: 3}
+  Victory: {fileID: 21300000, guid: 7fe784dd04de13545a60c989b6059f0e, type: 3}
+  CutIn: {fileID: 21300000, guid: ed37ea34890ff1e428ec0739332beca6, type: 3}

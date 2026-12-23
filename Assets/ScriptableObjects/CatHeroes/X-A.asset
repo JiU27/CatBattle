@@ -1,0 +1,30 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6803c7f04779e83409494cfe10e2497a, type: 3}
+  m_Name: X-A
+  m_EditorClassIdentifier: CatHeroes.Runtime::CatHeroes.CardData
+  Id: X-A
+  DisplayName: "\u6311\u8845"
+  Owner: 0
+  TeamCard: 0
+  Element: 0
+  Cost: 0
+  Count: 1
+  Value: 0
+  Target: 1
+  Effect: 3
+  CountsAsAttack: 0
+  ApplyBurn: 0
+  DrawAfter: 0
+  CleanseBurn: 0
+  Description: "\u6307\u5B9A\u53CB\u65B9\u5632\u8BBD\u81F3\u672C\u8F6E Boss \u56DE\u5408\u7ED3\u675F"
+  Presentation: {fileID: 11400000, guid: 0842706e6533d7e469de17e2bb73a5b3, type: 2}
