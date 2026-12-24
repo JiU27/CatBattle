@@ -1,0 +1,30 @@
+事件,真实路径,来源,触发点,音量,冷却,听审状态,缺口
+UI悬停,Assets/Audio/CatHeroes/UI/hover.wav,Downloads/sfx（按文件名初选，待确认是否 PixelFX UI）,控件切入,0.45,0.08,待听审,
+UI确认,Assets/Audio/CatHeroes/UI/confirm.wav,Downloads/sfx,打开弹窗/速度切换,0.70,0.05,待听审,
+UI关闭,Assets/Audio/CatHeroes/UI/cancel.wav,Downloads/sfx,关闭弹窗,0.65,0.05,待听审,
+UI拒绝,Assets/Audio/CatHeroes/UI/error.wav,Downloads/sfx,无效释放,0.70,0.08,待听审,
+抽牌,Assets/Audio/CatHeroes/Cards/cardSlide1.ogg,Kenney Casino Audio（用户指定 Cards 文件夹；非 PixelFX Cards & Dice）,手牌增加,0.70,0.04,待听审,PixelFX Cards & Dice 未提供
+选牌,Assets/Audio/CatHeroes/Cards/cardFan1.ogg,Kenney Casino Audio,轻点/拖起卡牌,0.65,0.05,待听审,
+提交,Assets/Audio/CatHeroes/Cards/cardPlace1.ogg,Kenney Casino Audio,合法提交,0.75,0.05,待听审,
+回洗,Assets/Audio/CatHeroes/Cards/cardShuffle.ogg,Kenney Casino Audio,弃牌堆洗回抽牌堆,0.75,0.20,待听审,
+回合结束,Assets/Audio/CatHeroes/UI/confirm.wav,Downloads/sfx,点击结束回合,0.55,0.10,待听审,
+连击就绪,Assets/Audio/CatHeroes/UI/notify.wav,Downloads/sfx,首次进入下一张+5,0.55,0.20,待听审,
+战士爪击,Assets/Audio/CatHeroes/猫战士&刺客 爪机.wav,用户命名,W01 命中,0.90,0.04,待听审,
+刺客爪击,Assets/Audio/CatHeroes/猫战士&刺客 爪机.wav,用户命名,A01 命中,0.90,0.04,待听审,
+火焰爪,Assets/Audio/CatHeroes/火焰爪.wav,用户命名,W03 命中,0.90,0.05,待听审,
+风刃,Assets/Audio/CatHeroes/风刃.wav,用户命名,A02 命中,0.85,0.05,待听审,
+水爪,Assets/Audio/CatHeroes/猫祭祀水爪.wav,用户命名,P01 命中,0.90,0.04,待听审,
+铁尾防御,Assets/Audio/CatHeroes/猫战士叠盾.wav,用户命名,W02 护盾生效,0.85,0.05,待听审,
+水幕,Assets/Audio/CatHeroes/猫祭祀水盾.wav,用户命名,P02 护盾生效,0.85,0.05,待听审,
+挑衅,Assets/Audio/CatHeroes/挑衅.wav,用户命名,嘲讽生效,0.85,0.05,待听审,
+治愈呼噜,,,治疗生效,,,缺口,未提供治愈音
+燃烧,,,燃烧施加,,,缺口,未提供燃烧音
+鼠王普攻,Assets/Audio/CatHeroes/鼠王普攻.wav,用户命名,Boss 普攻出手,0.95,0.05,待听审,
+鼠王蓄力,Assets/Audio/CatHeroes/鼠王charge.wav,用户命名,真实进入蓄力,0.90,0.20,待听审,
+鼠王重击,Assets/Audio/CatHeroes/鼠王重击.wav,用户命名,Boss 重击出手,1.00,0.05,待听审,
+鼠王受击,,,实际受击,,,缺口,未提供受击音
+共斗召唤,Assets/Audio/CatHeroes/喵神降临.wav,用户命名,喵神降临切入一次,0.95,0.40,待听审,
+共斗分段命中,Assets/Audio/CatHeroes/猫战士&刺客 爪机.wav,复用爪击,每段实际命中,0.70,0.04,待听审,
+战斗BGM,Assets/Audio/CatHeroes/背景音乐.wav,用户提供；署名按 Audio.md 记 Daydream of a Deity / Fablefly Music，待核对文件内元数据,进入 Battle 循环,0.70,0.10,待听审,
+失败,Assets/Audio/CatHeroes/游戏失败.wav,用户命名,失败结算,0.90,0.40,待听审,
+胜利,,,胜利结算,,,缺口,未提供胜利短乐

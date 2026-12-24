@@ -16,6 +16,11 @@ namespace CatHeroes.Editor
         [MenuItem("Tools/Cat Heroes/Rebuild Phase2 UI")]
         public static void Rebuild()
         {
+            if (System.IO.File.Exists("Assets/Scenes/Battle.unity"))
+            {
+                Debug.LogError("[Cat Heroes] 已禁止重建 Battle 场景，以免覆盖手调鼠王姿态。");
+                return;
+            }
             ImportTeamCut();
             BuildMainMenu();
             BuildBattle();

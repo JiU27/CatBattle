@@ -1,0 +1,6 @@
+0 Background parent=Stage sibling=0 pos=(0.0000, 0.0000, 0.0000) scale=(0.7500, 0.7500, 0.7500) active=True sprite=Castle order=-20
+1 Boss-Idle parent=Stage sibling=1 pos=(0.1500, -2.7000, 0.0000) scale=(0.3500, 0.3500, 0.3500) active=True sprite=RatIdle order=0
+2 Boss-Charge parent=Stage sibling=2 pos=(1.1900, -2.7900, 0.0000) scale=(0.4000, 0.4000, 0.4000) active=False sprite=RatCharge order=0
+3 Boss-Basic parent=Stage sibling=3 pos=(2.1100, -2.6700, 0.0000) scale=(0.3500, 0.3500, 0.3500) active=False sprite=RatBasic order=0
+4 Boss-Heavy parent=Stage sibling=4 pos=(0.8400, -5.1000, 0.0000) scale=(0.7500, 0.7500, 0.7500) active=False sprite=RatHeavy order=0
+5 Boss-Hurt parent=Stage sibling=5 pos=(0.1300, -2.7000, 0.0000) scale=(0.7000, 0.7000, 0.7000) active=True sprite=RatHurt order=0

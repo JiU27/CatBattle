@@ -1,0 +1,36 @@
+path,用途,引用证据,来源或工具,作者,授权,链接,状态
+Assets/Art/CatHeroes/Backgrounds/Castle.png,战斗与菜单背景,Battle.unity Stage/Background,工程美术,待确认,待确认,,已引用
+Assets/Art/CatHeroes/Boss/RatIdle.png,鼠王待机,BattleStage.BossIdle,工程美术,待确认,待确认,,已引用
+Assets/Art/CatHeroes/Boss/RatCharge.png,鼠王蓄力,BattleStage.BossCharge,工程美术,待确认,待确认,,已引用
+Assets/Art/CatHeroes/Boss/RatBasic.png,鼠王普攻,BattleStage.BossBasic,工程美术,待确认,待确认,,已引用
+Assets/Art/CatHeroes/Boss/RatHeavy.png,鼠王重击,BattleStage.BossHeavy,工程美术,待确认,待确认,,已引用
+Assets/Art/CatHeroes/Boss/RatHurt.png,鼠王受击,BattleStage.BossHurt,工程美术,待确认,待确认,,已引用
+Assets/Art/CatHeroes/Portraits/WarIdle.png 等五态,战士头像,HeroHudSlot / CharacterVisualData,工程美术,待确认,待确认,,已引用
+Assets/Art/CatHeroes/Portraits/RogIdle.png 等五态,刺客头像,HeroHudSlot / CharacterVisualData,工程美术,待确认,待确认,,已引用
+Assets/Art/CatHeroes/Portraits/PriIdle.png 等五态,祭司头像,HeroHudSlot / CharacterVisualData,工程美术,待确认,待确认,,已引用
+Assets/Art/CatHeroes/Cards/*.png,卡面插画,CardPresentationData,工程美术,待确认,待确认,,已引用
+Assets/Art/CatHeroes/Cut/Aligned/*.png,共斗分镜三人存活,BattleFx.WarAligned 等,工程美术,待确认,待确认,,已引用
+Assets/Art/CatHeroes/Cut/Tight/*.png,共斗分镜减员,BattleFx.WarTight 等,工程美术,待确认,待确认,,已引用
+Assets/Art/CatHeroes/Common/Frame.png,卡框,BattleHud.CardFrame,工程美术,待确认,待确认,,已引用
+Assets/Art/CatHeroes/Common/Panel.png,面板,场景 UI,工程美术,待确认,待确认,,已引用
+Assets/Art/CatHeroes/Common/Btn.png,按钮,场景 UI,工程美术,待确认,待确认,,可能引用
+Assets/Art/CatHeroes/Icons/Hit.png,普攻意图,BattleHud.HitIcon,工程美术,待确认,待确认,,已引用
+Assets/Art/CatHeroes/Icons/Power.png,蓄力意图,BattleHud.PowerIcon,工程美术,待确认,待确认,,已引用
+Assets/Art/CatHeroes/Icons/Smash.png,重击意图,BattleHud.SmashIcon,工程美术,待确认,待确认,,已引用
+Assets/Art/CatHeroes/Icons/Wind.png,风元素,场景 WindIcon,工程美术,待确认,待确认,,已引用
+Assets/Art/CatHeroes/FX/Slash.png,旧卡牌/普攻斩击贴图,BattleFx.Slash 仍序列化,工程美术,待确认,待确认,,未在本轮播放；用户确认卡牌与 Boss 攻击特效已删除
+Assets/Art/CatHeroes/FX/Dust.png,旧 Boss 重击烟尘,BattleFx.Dust 仍序列化,工程美术,待确认,待确认,,未在本轮播放；用户确认已删除
+Assets/Art/CatHeroes/FX/Leaf.png,治疗闪示,BattleFx.Leaf,工程美术,待确认,待确认,,可能引用
+Assets/Art/CatHeroes/FX/Halo.png,护盾闪示,BattleFx.Halo,工程美术,待确认,待确认,,可能引用
+Assets/Art/CatHeroes/FX/Steam.png,蓄力闪示,BattleFx.Steam,工程美术,待确认,待确认,,可能引用
+Assets/Art/CatHeroes/Reference/*,构图参考,不进正式战斗,工程参考,待确认,待确认,,未确认运行时引用
+Assets/Art/Fonts/SourceHanSansCN-Medium.otf,正文字体,TMP SDF,思源黑体,Adobe,SIL OFL 1.1,Assets/Art/Fonts/LICENSE.txt,已引用
+Assets/Art/Fonts/SourceHanSansCN-Bold.otf,标题字体,TMP SDF,思源黑体,Adobe,SIL OFL 1.1,Assets/Art/Fonts/LICENSE.txt,已引用
+Assets/TextMesh Pro/Fonts/LiberationSans,TMP 回退,TMP 默认,Unity,待确认,OFL,Assets/TextMesh Pro/Fonts/LiberationSans - OFL.txt,可能引用
+Assets/Audio/CatHeroes/背景音乐.wav,战斗 BGM,AudioMapping / AudioLibrary,用户提供,待核对是否 Daydream of a Deity / Fablefly Music,待确认,https://fablefly-music.itch.io/daydream-of-a-deity,已引用
+Assets/Audio/CatHeroes/*.wav,技能与 Boss,AudioMapping.csv,用户命名,待确认,待确认,,已引用
+Assets/Audio/CatHeroes/UI/*.wav,界面音,AudioMapping.csv,Downloads/sfx 初选,待确认是否 PixelFX,待确认,https://pixelfx.io/sfx/category/ui/,已引用
+Assets/Audio/CatHeroes/Cards/*.ogg,卡牌音,AudioMapping.csv,Kenney Casino Audio,Kenney,待确认,https://kenney.nl/assets/casino-audio,已引用
+Assets/Resources/CatHeroes/AudioLibrary.asset,音频动态加载,AudioDirector.Resources.Load,工程生成,本工程,本工程,,已引用
+Packages/com.polybius.combat,回合与结算包,manifest.json,本地 package,待确认,待确认,,已引用
+Packages/com.polybius.sequencing,演出编排包,manifest.json,本地 package,待确认,待确认,,已引用

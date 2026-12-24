@@ -22,7 +22,7 @@ namespace CatHeroes.Editor
             ConfigureArt();
             GenerateDefaultData();
             CreateFonts();
-            BuildScenes();
+            Debug.LogWarning("[Cat Heroes] Setup Project 不再重建场景，以免覆盖手调 Battle。");
             ConfigurePlayer();
             ValidateProject();
             Debug.Log("[Cat Heroes] Setup Project finished.");
@@ -142,7 +142,8 @@ namespace CatHeroes.Editor
         {
             GenerateDefaultData();
             CreateFonts();
-            Phase2SceneBuilder.Rebuild();
+            Debug.LogError("[Cat Heroes] Build Scenes 已禁用，避免覆盖手调 Battle 场景。");
+            return;
             EditorBuildSettings.scenes = new[]
             {
                 new EditorBuildSettingsScene("Assets/Scenes/MainMenu.unity", true),

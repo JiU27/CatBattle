@@ -1,0 +1,8 @@
+0 Background pos=(0.0000, 0.0000, 0.0000) scale=(0.7500, 0.7500, 0.7500) active=True sprite=Castle order=-20
+1 Boss-Shadow pos=(0.1500, -2.6200, 0.0000) scale=(6.9888, 1.0483, 1.0000) active=True sprite=- order=-5
+2 Boss-Idle pos=(0.1500, -2.7000, 0.0000) scale=(0.3500, 0.3500, 0.3500) active=True sprite=RatIdle order=0
+3 Boss-Charge pos=(1.1900, -2.7900, 0.0000) scale=(0.4000, 0.4000, 0.4000) active=False sprite=RatCharge order=0
+4 Boss-Basic pos=(2.1100, -2.6700, 0.0000) scale=(0.3500, 0.3500, 0.3500) active=False sprite=RatBasic order=0
+5 Boss-Heavy pos=(0.8400, -5.1000, 0.0000) scale=(0.7500, 0.7500, 0.7500) active=False sprite=RatHeavy order=0
+6 Boss-Hurt pos=(0.1300, -2.7000, 0.0000) scale=(0.7000, 0.7000, 0.7000) active=False sprite=RatHurt order=0
+收工后 Stage 手调值与开工前一致。未改场景文件。

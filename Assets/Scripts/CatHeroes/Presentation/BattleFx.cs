@@ -25,6 +25,15 @@ namespace CatHeroes
         public Sprite Dust;
         public Sprite Divine;
         public Image FxImage;
+        public Sprite WarAligned;
+        public Sprite RogAligned;
+        public Sprite PriAligned;
+        public Sprite WarTight;
+        public Sprite RogTight;
+        public Sprite PriTight;
+
+        string _lastPlayedCard;
+        BattleEvent _pendingBossHit;
 
         void Start()
         {
@@ -50,28 +59,96 @@ namespace CatHeroes
         public void Clear()
         {
             StopAllCoroutines();
+            _lastPlayedCard = null;
+            _pendingBossHit = null;
             if (CutRoot != null) CutRoot.SetActive(false);
             if (FxImage != null) FxImage.enabled = false;
+            ClearFloats();
+        }
+
+        void ClearFloats()
+        {
+            if (OverlayRoot == null)
+                return;
+            for (int i = OverlayRoot.childCount - 1; i >= 0; i--)
+            {
+                var child = OverlayRoot.GetChild(i);
+                if (child != null && child.name == "Float")
+                    Destroy(child.gameObject);
+            }
         }
 
         void OnEvent(BattleEvent ev)
         {
             if (ev == null)
                 return;
-            if (ev.Kind == "team")
+            var audio = AudioDirector.Ensure();
+            if (ev.Kind == "submit")
+            {
+                _lastPlayedCard = ev.Text;
+            }
+            else if (ev.Kind == "team")
+            {
+                audio.Play(AudioEventId.TeamSummon);
                 StartCoroutine(PlayCutIn());
+            }
+            else if (ev.Kind == "damage")
+                PlayAttackAudio(ev, audio);
+            else if (ev.Kind == "burn")
+                audio.Play(AudioEventId.Burn);
+            else if (ev.Kind == "heal")
+                audio.Play(AudioEventId.Heal);
+            else if (ev.Kind == "shield")
+                audio.Play(_lastPlayedCard == "水幕" ? AudioEventId.WaterCurtain : AudioEventId.IronTail);
+            else if (ev.Kind == "taunt")
+                audio.Play(AudioEventId.Taunt);
+            else if (ev.Kind == "charge" || ev.Kind == "basic" || ev.Kind == "heavy")
+            {
+                // Boss action audio is owned by BattleStage so pose timing can follow the clip.
+            }
+
+            if (ev.Kind == "basic" || ev.Kind == "heavy")
+            {
+                _pendingBossHit = ev;
+                return;
+            }
+
             Sprite fx = null;
-            if (ev.Kind == "damage") fx = Slash;
-            else if (ev.Kind == "heal") fx = Leaf;
+            if (ev.Kind == "heal") fx = Leaf;
             else if (ev.Kind == "shield") fx = Halo;
-            else if (ev.Kind == "heavy") fx = Dust;
             else if (ev.Kind == "charge") fx = Steam;
             if (fx != null)
-                StartCoroutine(Flash(fx, ev.Kind == "damage" || ev.Kind == "heavy"));
+                StartCoroutine(Flash(fx, false));
             if (!GameSession.DamageNumbers)
                 return;
             if (ev.Kind == "damage" || ev.Kind == "heal" || ev.Kind == "shield")
                 SpawnNumber(ev);
+        }
+
+        public void ApplyBossHit()
+        {
+            var ev = _pendingBossHit;
+            _pendingBossHit = null;
+            if (ev == null)
+                return;
+            if (!GameSession.DamageNumbers)
+                return;
+            SpawnNumber(ev);
+        }
+
+        void PlayAttackAudio(BattleEvent ev, AudioDirector audio)
+        {
+            if (ev.Actor < 0)
+            {
+                audio.Play(AudioEventId.TeamHit);
+                return;
+            }
+            if (_lastPlayedCard == "火焰爪") audio.Play(AudioEventId.FlameClaw);
+            else if (_lastPlayedCard == "风刃") audio.Play(AudioEventId.WindBlade);
+            else if (_lastPlayedCard == "爪击·水") audio.Play(AudioEventId.WaterClaw);
+            else if (ev.Actor == (int)HeroId.Assassin) audio.Play(AudioEventId.ClawAssassin);
+            else if (ev.Actor == (int)HeroId.Priest) audio.Play(AudioEventId.WaterClaw);
+            else audio.Play(AudioEventId.ClawWarrior);
         }
 
         IEnumerator Flash(Sprite sprite, bool onBoss)
@@ -79,7 +156,13 @@ namespace CatHeroes
             if (FxImage == null) yield break;
             FxImage.sprite = sprite;
             FxImage.enabled = true;
-            FxImage.rectTransform.anchoredPosition = onBoss ? new Vector2(220, 40) : new Vector2(-520, 80);
+            if (BattleLayout.IsPortrait)
+            {
+                float y = BattleLayout.StageCenterFromBottom - BattleLayout.CanvasHeight * 0.5f;
+                FxImage.rectTransform.anchoredPosition = onBoss ? new Vector2(0f, y) : new Vector2(0f, y - 80f);
+            }
+            else
+                FxImage.rectTransform.anchoredPosition = onBoss ? new Vector2(220, 40) : new Vector2(-520, 80);
             float wait = 0.28f / Mathf.Max(0.5f, Session != null ? Session.Speed : 1f);
             yield return new WaitForSeconds(wait);
             FxImage.enabled = false;
@@ -109,29 +192,15 @@ namespace CatHeroes
                 return;
             Sprite sprite = null;
             if (alive >= 3)
-                sprite = hero == 0 ? _warA : hero == 1 ? _rogA : _priA;
+                sprite = hero == 0 ? WarAligned : hero == 1 ? RogAligned : PriAligned;
             else
-                sprite = hero == 0 ? _warT : hero == 1 ? _rogT : _priT;
+                sprite = hero == 0 ? WarTight : hero == 1 ? RogTight : PriTight;
             if (sprite == null && Config != null && Config.Heroes != null && hero < Config.Heroes.Length && Config.Heroes[hero] != null && Config.Heroes[hero].Visual != null)
                 sprite = Config.Heroes[hero].Visual.CutIn;
             image.sprite = sprite;
             image.preserveAspect = true;
             image.raycastTarget = false;
         }
-
-        public Sprite WarAligned;
-        public Sprite RogAligned;
-        public Sprite PriAligned;
-        public Sprite WarTight;
-        public Sprite RogTight;
-        public Sprite PriTight;
-
-        Sprite _warA { get { return WarAligned; } }
-        Sprite _rogA { get { return RogAligned; } }
-        Sprite _priA { get { return PriAligned; } }
-        Sprite _warT { get { return WarTight; } }
-        Sprite _rogT { get { return RogTight; } }
-        Sprite _priT { get { return PriTight; } }
 
         void SpawnNumber(BattleEvent ev)
         {
@@ -140,8 +209,15 @@ namespace CatHeroes
             var go = new GameObject("Float", typeof(RectTransform), typeof(CanvasRenderer), typeof(TextMeshProUGUI));
             go.transform.SetParent(OverlayRoot, false);
             var rt = go.GetComponent<RectTransform>();
-            rt.sizeDelta = new Vector2(160, 48);
-            rt.anchoredPosition = ev.Kind == "damage" ? new Vector2(220, 60) : new Vector2(-620, 180 - ev.Target * 110);
+            rt.sizeDelta = new Vector2(160, 56);
+            bool heroHit = ev.Kind == "basic" || ev.Kind == "heavy";
+            if (BattleLayout.IsPortrait)
+            {
+                float y = BattleLayout.StageCenterFromBottom - BattleLayout.CanvasHeight * 0.5f;
+                rt.anchoredPosition = ev.Kind == "damage" ? new Vector2(0f, y + 20f) : new Vector2(-80f + Mathf.Max(0, ev.Target) * 80f, y - 40f);
+            }
+            else
+                rt.anchoredPosition = ev.Kind == "damage" ? new Vector2(220, 60) : heroHit ? new Vector2(-520, 180 - Mathf.Max(0, ev.Target) * 110) : new Vector2(-620, 180 - ev.Target * 110);
             var tmp = go.GetComponent<TextMeshProUGUI>();
             tmp.font = BoldFont;
             tmp.fontSize = 36;

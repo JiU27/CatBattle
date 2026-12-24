@@ -1,0 +1,8 @@
+0 Background pos=(0.00, 0.00, 0.00) scale=(0.75, 0.75, 0.75) active=True sprite=Castle order=-20
+1 Boss-Shadow pos=(0.15, -2.62, 0.00) scale=(6.99, 1.05, 1.00) order=-5
+2 Boss-Idle pos=(0.15, -2.70, 0.00) scale=(0.35, 0.35, 0.35) active=True sprite=RatIdle
+3 Boss-Charge pos=(1.19, -2.79, 0.00) scale=(0.40, 0.40, 0.40) active=False sprite=RatCharge
+4 Boss-Basic pos=(2.11, -2.67, 0.00) scale=(0.35, 0.35, 0.35) active=False sprite=RatBasic
+5 Boss-Heavy pos=(0.84, -5.10, 0.00) scale=(0.75, 0.75, 0.75) active=False sprite=RatHeavy
+6 Boss-Hurt pos=(0.13, -2.70, 0.00) scale=(0.70, 0.70, 0.70) active=False sprite=RatHurt
+五个姿态 Transform 与开工前一致。

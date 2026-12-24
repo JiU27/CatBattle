@@ -1,0 +1,189 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 28a8bfb402087614899a34b107c08aed, type: 3}
+  m_Name: AudioLibrary
+  m_EditorClassIdentifier: CatHeroes.Runtime::CatHeroes.AudioLibrary
+  Events:
+  - Event: 0
+    Clip: {fileID: 8300000, guid: 634abb9bd251b374792c7cb080734357, type: 3}
+    Volume: 0.45
+    Cooldown: 0.08
+    Loop: 0
+    IsMusic: 0
+  - Event: 1
+    Clip: {fileID: 8300000, guid: 7c4a388e48ddb12438323e33846fa400, type: 3}
+    Volume: 0.7
+    Cooldown: 0.05
+    Loop: 0
+    IsMusic: 0
+  - Event: 2
+    Clip: {fileID: 8300000, guid: 7f72128ae249de04eb2ef0e1530c81c1, type: 3}
+    Volume: 0.65
+    Cooldown: 0.05
+    Loop: 0
+    IsMusic: 0
+  - Event: 3
+    Clip: {fileID: 8300000, guid: dd9b5af33dcd24c408047be2d2d12a30, type: 3}
+    Volume: 0.7
+    Cooldown: 0.08
+    Loop: 0
+    IsMusic: 0
+  - Event: 4
+    Clip: {fileID: 8300000, guid: 6ca4185769d28b84793cc32e7cac7866, type: 3}
+    Volume: 0.7
+    Cooldown: 0.04
+    Loop: 0
+    IsMusic: 0
+  - Event: 5
+    Clip: {fileID: 8300000, guid: c2346c6d8c45e734391a64770962e1ab, type: 3}
+    Volume: 0.65
+    Cooldown: 0.05
+    Loop: 0
+    IsMusic: 0
+  - Event: 6
+    Clip: {fileID: 8300000, guid: f044dc4daad7fdb44a30249e101fc4d4, type: 3}
+    Volume: 0.75
+    Cooldown: 0.05
+    Loop: 0
+    IsMusic: 0
+  - Event: 7
+    Clip: {fileID: 8300000, guid: a2681692cde288a409647bf745adcdc1, type: 3}
+    Volume: 0.75
+    Cooldown: 0.2
+    Loop: 0
+    IsMusic: 0
+  - Event: 8
+    Clip: {fileID: 8300000, guid: 7c4a388e48ddb12438323e33846fa400, type: 3}
+    Volume: 0.55
+    Cooldown: 0.1
+    Loop: 0
+    IsMusic: 0
+  - Event: 9
+    Clip: {fileID: 8300000, guid: 01848b853e902794697ce64de390c8c4, type: 3}
+    Volume: 0.55
+    Cooldown: 0.2
+    Loop: 0
+    IsMusic: 0
+  - Event: 10
+    Clip: {fileID: 8300000, guid: 1a1be7c6bbd43db478055745389e1dfc, type: 3}
+    Volume: 0.9
+    Cooldown: 0.04
+    Loop: 0
+    IsMusic: 0
+  - Event: 11
+    Clip: {fileID: 8300000, guid: 1a1be7c6bbd43db478055745389e1dfc, type: 3}
+    Volume: 0.9
+    Cooldown: 0.04
+    Loop: 0
+    IsMusic: 0
+  - Event: 12
+    Clip: {fileID: 8300000, guid: 38dd14ab145687c4b9707b1b26a5b1dd, type: 3}
+    Volume: 0.9
+    Cooldown: 0.05
+    Loop: 0
+    IsMusic: 0
+  - Event: 13
+    Clip: {fileID: 8300000, guid: 7fb28c2fa624df147be417deae4f3e51, type: 3}
+    Volume: 0.85
+    Cooldown: 0.05
+    Loop: 0
+    IsMusic: 0
+  - Event: 14
+    Clip: {fileID: 8300000, guid: 938c59ceb2d59f944bab93e88e6eddca, type: 3}
+    Volume: 0.9
+    Cooldown: 0.04
+    Loop: 0
+    IsMusic: 0
+  - Event: 15
+    Clip: {fileID: 8300000, guid: 8880a544c493a174c9b9a9a464a4453c, type: 3}
+    Volume: 0.85
+    Cooldown: 0.05
+    Loop: 0
+    IsMusic: 0
+  - Event: 16
+    Clip: {fileID: 8300000, guid: abc54b81dd927f04aa6d4a0b6c7484d2, type: 3}
+    Volume: 0.85
+    Cooldown: 0.05
+    Loop: 0
+    IsMusic: 0
+  - Event: 17
+    Clip: {fileID: 8300000, guid: 7a48455cc931c014480b55bf9fea0b76, type: 3}
+    Volume: 0.85
+    Cooldown: 0.05
+    Loop: 0
+    IsMusic: 0
+  - Event: 18
+    Clip: {fileID: 0}
+    Volume: 0.8
+    Cooldown: 0.05
+    Loop: 0
+    IsMusic: 0
+  - Event: 19
+    Clip: {fileID: 0}
+    Volume: 0.7
+    Cooldown: 0.1
+    Loop: 0
+    IsMusic: 0
+  - Event: 20
+    Clip: {fileID: 8300000, guid: d1d92dfb0b42f4e45a235e63be0ae05e, type: 3}
+    Volume: 0.95
+    Cooldown: 0.05
+    Loop: 0
+    IsMusic: 0
+  - Event: 21
+    Clip: {fileID: 8300000, guid: 6c6770a63319b5c40b6d8c57d5d95ebf, type: 3}
+    Volume: 0.9
+    Cooldown: 0.2
+    Loop: 0
+    IsMusic: 0
+  - Event: 22
+    Clip: {fileID: 8300000, guid: baeacfc7c77105f4cb4f5ec4ea3b5fde, type: 3}
+    Volume: 1
+    Cooldown: 0.05
+    Loop: 0
+    IsMusic: 0
+  - Event: 23
+    Clip: {fileID: 0}
+    Volume: 0.8
+    Cooldown: 0.04
+    Loop: 0
+    IsMusic: 0
+  - Event: 24
+    Clip: {fileID: 8300000, guid: 9af62a6334fcd494ca3d14457d1f98dc, type: 3}
+    Volume: 0.95
+    Cooldown: 0.4
+    Loop: 0
+    IsMusic: 0
+  - Event: 25
+    Clip: {fileID: 8300000, guid: 1a1be7c6bbd43db478055745389e1dfc, type: 3}
+    Volume: 0.7
+    Cooldown: 0.04
+    Loop: 0
+    IsMusic: 0
+  - Event: 26
+    Clip: {fileID: 8300000, guid: 56b51d40e3355d54bbcb0be86073a983, type: 3}
+    Volume: 0.7
+    Cooldown: 0.1
+    Loop: 1
+    IsMusic: 1
+  - Event: 27
+    Clip: {fileID: 8300000, guid: ede55c118d46b6d48a11e6005335fdb3, type: 3}
+    Volume: 0.9
+    Cooldown: 0.4
+    Loop: 0
+    IsMusic: 0
+  - Event: 28
+    Clip: {fileID: 0}
+    Volume: 0.9
+    Cooldown: 0.4
+    Loop: 0
+    IsMusic: 0

@@ -23,6 +23,25 @@ namespace CatHeroes
         public int Actor = -1;
         public int Target = -1;
         public int Amount;
+        public int Seq;
+        public int Turn;
+        public int Energy;
+        public int BossHp;
+        public int BossShield;
+        public int BossBurn;
+        public bool BossCharged;
+        public int AttacksResolved;
+        public int[] HeroHp;
+        public int[] HeroShield;
+        public int[] HeroBurn;
+        public int[] Hand;
+        public int DeckCount;
+        public int DiscardCount;
+        public BossActionKind IntentAction;
+        public int IntentDamage;
+        public int IntentTarget = -1;
+        public string IntentLabel;
+        public string IntentNext;
     }
 
     public sealed class BattleStats
@@ -87,6 +106,11 @@ namespace CatHeroes
         {
             BossHp = hp;
             BossBurn = burn;
+        }
+
+        public void DebugSetBossShield(int shield)
+        {
+            BossShield = shield;
         }
 
         public void DebugSetHeroHp(int hero, int hp)
@@ -194,12 +218,14 @@ namespace CatHeroes
 
         public bool CanAcceptInput()
         {
-            return Phase == BattlePhase.PlayerInput && !EndTurnRequested && !ComboLock && Outcome == BattleOutcome.None;
+            return (Phase == BattlePhase.PlayerInput || Phase == BattlePhase.Resolving) && !EndTurnRequested && !ComboLock && Outcome == BattleOutcome.None;
         }
 
         public string ValidatePlay(int handIndex, int target)
         {
-            if (!CanAcceptInput() && Phase != BattlePhase.WaitingHealChoice)
+            if (Phase == BattlePhase.WaitingHealChoice)
+                return "需要选择治疗目标";
+            if (!CanAcceptInput())
                 return "当前不能出牌";
             if (handIndex < 0 || handIndex >= Hand.Count)
                 return "手牌不存在";
@@ -424,9 +450,13 @@ namespace CatHeroes
                     {
                         BossBurn += Rules.BurnDuration;
                         Note("鼠王燃烧 +" + Rules.BurnDuration + "，当前 " + BossBurn);
+                        Emit("burn", "燃烧", (int)card.Owner, -1, Rules.BurnDuration);
                     }
                     if (card.DrawAfter && Outcome == BattleOutcome.None)
+                    {
                         Draw(1);
+                        Emit("draw", "抽牌", (int)card.Owner, -1, 1);
+                    }
                     AttacksResolved++;
                     break;
                 case CardEffectKind.TeamAttack:
@@ -575,6 +605,7 @@ namespace CatHeroes
                 Stats.DamageDealt += hp;
                 BossBurn--;
                 Note("鼠王燃烧 " + Rules.BurnDamage + "，剩余 " + BossBurn);
+                Emit("burn", "鼠王", -1, -1, Rules.BurnDamage);
                 CheckEnd();
             }
 
@@ -624,6 +655,7 @@ namespace CatHeroes
             Draw(Rules.DrawPerTurn);
             Phase = BattlePhase.PlayerInput;
             Note("第 " + Turn + " 回合");
+            Emit("draw", "抽牌", -1, -1, Rules.DrawPerTurn);
             Raise();
         }
 
@@ -640,14 +672,21 @@ namespace CatHeroes
                 return;
             }
 
-            if (intent.Action == BossActionKind.Heavy)
-                BossCharged = false;
-
             int target = intent.Target;
             if (target < 0)
+            {
+                if (intent.Action == BossActionKind.Heavy)
+                    BossCharged = false;
                 return;
+            }
             HurtHero(target, intent.Damage, intent.Action == BossActionKind.Heavy ? "重击" : "普攻");
             Emit(intent.Action == BossActionKind.Heavy ? "heavy" : "basic", intent.Label, -1, target, intent.Damage);
+            if (intent.Action == BossActionKind.Heavy)
+            {
+                BossCharged = false;
+                if (Events.Count > 0)
+                    Events[Events.Count - 1].BossCharged = false;
+            }
         }
 
         void HurtHero(int hero, int amount, string reason)
@@ -812,7 +851,38 @@ namespace CatHeroes
 
         void Emit(string kind, string text, int actor, int target, int amount)
         {
-            Events.Add(new BattleEvent { Kind = kind, Text = text, Actor = actor, Target = target, Amount = amount });
+            var intent = CurrentIntent();
+            var hand = new int[Hand.Count];
+            for (int i = 0; i < Hand.Count; i++)
+                hand[i] = Hand[i].CardIndex;
+            var ev = new BattleEvent
+            {
+                Kind = kind,
+                Text = text,
+                Actor = actor,
+                Target = target,
+                Amount = amount,
+                Seq = Events.Count,
+                Turn = Turn,
+                Energy = Energy,
+                BossHp = BossHp,
+                BossShield = BossShield,
+                BossBurn = BossBurn,
+                BossCharged = BossCharged,
+                AttacksResolved = AttacksResolved,
+                HeroHp = HeroHp != null ? (int[])HeroHp.Clone() : null,
+                HeroShield = HeroShield != null ? (int[])HeroShield.Clone() : null,
+                HeroBurn = HeroBurn != null ? (int[])HeroBurn.Clone() : null,
+                Hand = hand,
+                DeckCount = Deck.Count,
+                DiscardCount = Discard.Count,
+                IntentAction = intent.Action,
+                IntentDamage = intent.Damage,
+                IntentTarget = intent.Target,
+                IntentLabel = intent.Label,
+                IntentNext = intent.NextHint
+            };
+            Events.Add(ev);
         }
 
         void Raise()
